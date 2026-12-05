@@ -12,7 +12,7 @@
 
 *Reverse-engineering DJ Earworm's **United State of Pop 2009** down to millisecond-accurate stems — then scaling the math across **12 NVIDIA L40S GPUs** and **ACE-Step 1.5** audio inpainting to build **United State of Pop 2026** inside a zero-dependency Web DAW.*
 
-[📄 Research Paper (`PAPER.md`)](PAPER.md) · [Architecture](#-system-architecture) · [Pipeline Process](#-end-to-end-process-flow) · [Engineering Journey & Failures](#-the-engineering-journey-attempts-challenges--breakthroughs) · [Benchmarks](#-verified-benchmarks) · [Quickstart](#-quickstart)
+[📄 Formal Research Paper (PDF)](paper/MashLab_2026_Paper.pdf) · [Markdown Paper](PAPER.md) · [Architecture](#-system-architecture) · [Pipeline Process](#-end-to-end-process-flow) · [Engineering Journey](#-the-engineering-journey-attempts-challenges--breakthroughs) · [Benchmarks](#-verified-benchmarks) · [Quickstart](#-quickstart)
 
 </div>
 
@@ -29,7 +29,9 @@ Making a DJ Earworm–caliber year-end pop megamix is an absurdly hard joint opt
 1. **Study / Reverse-Engineering Mode (`2009`)**: Decomposes an existing megamix against its 25 source tracks using an indexed `float32` CQT + FFT cross-correlation decoder (**10/12 Top-1 accuracy**, **4.6 ms** median onset error, **<500 ms** full-library rematch).
 2. **Creation Mode (`2026`)**: Separates all 25 hits on Modal L40S GPUs (**BS-RoFormer** + **HTDemucs-ft** + **Beat This!** + **Whisper large-v3 + wav2vec2 CTC**), runs a **12-GPU PyTorch CUDA evolutionary optimizer** evaluating **1,258,291,200 full-song arrangements**, welds section boundaries with **ACE-Step 1.5** surgical audio repainting, and puts the entire mix into a live interactive **Web Mashup Studio DAW** with real-time A/B switching.
 
-> **📄 Read the full empirical research paper: [Why 2026 Pop Resists the Megamix (`PAPER.md`)](PAPER.md)** — hard 50-song measurements comparing 2009 vs. 2026 (why key isn't the problem, the 4× larger `92–115 BPM` Tempo Dead Zone, `−415 Hz` darker mixes, `−48 s` streaming compression, and why 1.26 billion GPU evaluations still hit the Proxy-Objective Gap on human taste).
+> **📄 Formal Research Paper: [Why 2026 Pop Resists the Megamix (`paper/MashLab_2026_Paper.pdf`)](paper/MashLab_2026_Paper.pdf)** ([Markdown edition](PAPER.md)) — empirical measurements across all 50 separated tracks comparing 2009 vs. 2026 (4× larger `92–115 BPM` Tempo Dead Zone, `−415 Hz` darker mixes, `−48 s` streaming compression, and why 1.26 billion GPU evaluations still hit the Proxy-Objective Gap on human taste).
+
+![Figure 1: Tempo Dead Zone Comparison (2009 vs 2026)](figures/fig1_tempo_dead_zone.png)
 
 ---
 
@@ -268,7 +270,9 @@ mashlab/
 │       ├── features.csv             # Extracted BPM, musical key & Camelot codes
 │       ├── plan_report.md           # Key/BPM optimization & backbone compatibility report
 │       └── editor/acestep_seams.json# Section boundaries & ACE-Step 1.5 transition windows
-├── PAPER.md                         # Empirical research paper: 2009 vs. 2026 & the limits of mathematical taste
+├── paper/MashLab_2026_Paper.pdf     # Formal academic PDF research paper (zero em dashes, 4 empirical figures)
+├── figures/                         # 300 DPI white-background empirical figures (2009 vs. 2026)
+├── PAPER.md                         # Markdown companion to the formal research paper
 ├── songs.json / songs_2026.json     # 2009 & 2026 song catalogs (metadata only)
 └── requirements.txt
 ```
