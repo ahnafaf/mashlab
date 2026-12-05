@@ -8,7 +8,7 @@
 [![Modal L40S](https://img.shields.io/badge/Modal-12×%20NVIDIA%20L40S-00D26A?style=for-the-badge&logo=nvidia&logoColor=white)](https://modal.com/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA%20Tensor%20Search-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![ACE-Step 1.5](https://img.shields.io/badge/ACE--Step%201.5-Surgical%20Audio%20Repaint-A855F7?style=for-the-badge)](https://github.com/ACE-Step/ACE-Step-1.5)
-[![BS-RoFormer](https://img.shields.io/badge/BS--RoFormer-12.97%20dB%20SDR-F59E0B?style=for-the-badge)](#architecture)
+[![BS-RoFormer](https://img.shields.io/badge/BS--RoFormer-12.97%20dB%20SDR-F59E0B?style=for-the-badge)](#-system-architecture)
 
 *Reverse-engineering DJ Earworm's **United State of Pop 2009** down to millisecond-accurate stems — then scaling the math across **12 NVIDIA L40S GPUs** and **ACE-Step 1.5** audio inpainting to build **United State of Pop 2026** inside a zero-dependency Web DAW.*
 
@@ -115,7 +115,7 @@ sequenceDiagram
     Win->>GPU: task_type="repaint", chunk_mask_mode="explicit"<br/>repainting_start=10.0s, repainting_end=14.0s<br/>bpm=122, keyscale="D major", thinking=False
     GPU-->>Win: 48 kHz repainted bridge (0.34s diffusion + VAE decode)
     Win->>Out: Resample to 44.1 kHz, match surrounding RMS,<br/>equal-power Hann crossfade ONLY across [seam_start, seam_end]
-    Note over Out: Non-seam audio is 100.0% bit-exact original stems;<br/>ZERO AI voice drift on real 2026 singers!
+    Note over Out: Non-seam audio stays 100% bit-exact original stems<br/>ZERO AI voice drift on real 2026 singers
 ```
 
 ---
