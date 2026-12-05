@@ -1,0 +1,161 @@
+{
+  "mashup": {
+    "id": "00",
+    "title": "United State of Pop 2009 (Blame It on the Pop)",
+    "artist": "DJ Earworm",
+    "query": "DJ Earworm United State of Pop 2009 Blame It on the Pop",
+    "duration": null
+  },
+  "sources": [
+    {
+      "id": "01",
+      "title": "Poker Face",
+      "artist": "Lady Gaga",
+      "duration": 237
+    },
+    {
+      "id": "02",
+      "title": "Just Dance",
+      "artist": "Lady Gaga feat. Colby O'Donis",
+      "duration": 241
+    },
+    {
+      "id": "03",
+      "title": "I Gotta Feeling",
+      "artist": "Black Eyed Peas",
+      "duration": 289
+    },
+    {
+      "id": "04",
+      "title": "Right Round",
+      "artist": "Flo Rida feat. Kesha",
+      "duration": 204
+    },
+    {
+      "id": "05",
+      "title": "I'm Yours",
+      "artist": "Jason Mraz",
+      "duration": 242
+    },
+    {
+      "id": "06",
+      "title": "Heartless",
+      "artist": "Kanye West",
+      "duration": 211
+    },
+    {
+      "id": "07",
+      "title": "Dead And Gone",
+      "artist": "T.I. feat. Justin Timberlake",
+      "duration": 299
+    },
+    {
+      "id": "08",
+      "title": "You Found Me",
+      "artist": "The Fray",
+      "duration": 241
+    },
+    {
+      "id": "09",
+      "title": "Use Somebody",
+      "artist": "Kings of Leon",
+      "duration": 230
+    },
+    {
+      "id": "10",
+      "title": "Knock You Down",
+      "artist": "Keri Hilson feat. Kanye West, Ne-Yo",
+      "duration": 326
+    },
+    {
+      "id": "11",
+      "title": "Blame It",
+      "artist": "Jamie Foxx feat. T-Pain",
+      "duration": 289
+    },
+    {
+      "id": "12",
+      "title": "I Know You Want Me (Calle Ocho)",
+      "artist": "Pitbull",
+      "duration": 237
+    },
+    {
+      "id": "13",
+      "title": "Kiss Me Thru The Phone",
+      "artist": "Soulja Boy feat. Sammie",
+      "duration": 193
+    },
+    {
+      "id": "14",
+      "title": "Down",
+      "artist": "Jay Sean feat. Lil Wayne",
+      "duration": 212
+    },
+    {
+      "id": "15",
+      "title": "The Climb",
+      "artist": "Miley Cyrus",
+      "duration": 236
+    },
+    {
+      "id": "16",
+      "title": "Best I Ever Had",
+      "artist": "Drake",
+      "duration": 257
+    },
+    {
+      "id": "17",
+      "title": "My Life Would Suck Without You",
+      "artist": "Kelly Clarkson",
+      "duration": 211
+    },
+    {
+      "id": "18",
+      "title": "Halo",
+      "artist": "Beyonce",
+      "duration": 261
+    },
+    {
+      "id": "19",
+      "title": "Hot N Cold",
+      "artist": "Katy Perry",
+      "duration": 220
+    },
+    {
+      "id": "20",
+      "title": "Love Story",
+      "artist": "Taylor Swift",
+      "duration": 235
+    },
+    {
+      "id": "21",
+      "title": "Boom Boom Pow",
+      "artist": "Black Eyed Peas",
+      "duration": 251
+    },
+    {
+      "id": "22",
+      "title": "Single Ladies (Put a Ring on It)",
+      "artist": "Beyonce",
+      "duration": 193
+    },
+    {
+      "id": "23",
+      "title": "Gives You Hell",
+      "artist": "The All-American Rejects",
+      "duration": 213
+    },
+    {
+      "id": "24",
+      "title": "You Belong With Me",
+      "artist": "Taylor Swift",
+      "duration": 231
+    },
+    {
+      "id": "25",
+      "title": "Live Your Life",
+      "artist": "T.I. feat. Rihanna",
+      "duration": 338
+    }
+  ]
+}

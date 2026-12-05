@@ -1,0 +1,260 @@
+{
+  "mashup": null,
+  "master": {
+    "bpm": 122.0,
+    "key": "D major",
+    "duration": 153.44
+  },
+  "sources": [
+    {
+      "id": "01",
+      "title": "Choosin' Texas",
+      "artist": "Ella Langley",
+      "duration": null,
+      "rank_2026": 1,
+      "peak": 1,
+      "weeks_at_1": 28,
+      "release_year": 2025
+    },
+    {
+      "id": "02",
+      "title": "Man I Need",
+      "artist": "Olivia Dean",
+      "duration": null,
+      "rank_2026": 2,
+      "peak": 2,
+      "weeks_at_1": 0,
+      "release_year": 2025
+    },
+    {
+      "id": "03",
+      "title": "So Easy (To Fall in Love)",
+      "artist": "Olivia Dean",
+      "duration": null,
+      "rank_2026": 3,
+      "peak": 5,
+      "weeks_at_1": 0,
+      "release_year": 2025
+    },
+    {
+      "id": "04",
+      "title": "I Just Might",
+      "artist": "Bruno Mars",
+      "duration": null,
+      "rank_2026": 4,
+      "peak": 1,
+      "weeks_at_1": 3,
+      "release_year": 2026
+    },
+    {
+      "id": "05",
+      "title": "Dracula",
+      "artist": "Tame Impala & JENNIE",
+      "duration": null,
+      "rank_2026": 5,
+      "peak": 3,
+      "weeks_at_1": 0,
+      "release_year": 2025
+    },
+    {
+      "id": "06",
+      "title": "Be Her",
+      "artist": "Ella Langley",
+      "duration": null,
+      "rank_2026": 6,
+      "peak": 2,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    },
+    {
+      "id": "07",
+      "title": "Golden",
+      "artist": "HUNTR/X: EJAE, Audrey Nuna & REI AMI",
+      "duration": null,
+      "rank_2026": 7,
+      "peak": 1,
+      "weeks_at_1": 8,
+      "release_year": 2025
+    },
+    {
+      "id": "08",
+      "title": "Ordinary",
+      "artist": "Alex Warren",
+      "duration": null,
+      "rank_2026": 8,
+      "peak": 1,
+      "weeks_at_1": 10,
+      "release_year": 2025
+    },
+    {
+      "id": "09",
+      "title": "The Fate of Ophelia",
+      "artist": "Taylor Swift",
+      "duration": null,
+      "rank_2026": 9,
+      "peak": 1,
+      "weeks_at_1": 10,
+      "release_year": 2025
+    },
+    {
+      "id": "10",
+      "title": "Folded",
+      "artist": "Kehlani",
+      "duration": null,
+      "rank_2026": 10,
+      "peak": 6,
+      "weeks_at_1": 0,
+      "release_year": 2025
+    },
+    {
+      "id": "11",
+      "title": "Opalite",
+      "artist": "Taylor Swift",
+      "duration": null,
+      "rank_2026": 11,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "release_year": 2025
+    },
+    {
+      "id": "12",
+      "title": "Risk It All",
+      "artist": "Bruno Mars",
+      "duration": null,
+      "rank_2026": 12,
+      "peak": 4,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    },
+    {
+      "id": "13",
+      "title": "Boston",
+      "artist": "Stella Lefty",
+      "duration": null,
+      "rank_2026": 13,
+      "peak": 2,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    },
+    {
+      "id": "14",
+      "title": "Stateside",
+      "artist": "PinkPantheress With Zara Larsson",
+      "duration": null,
+      "rank_2026": 14,
+      "peak": 6,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    },
+    {
+      "id": "15",
+      "title": "Be By You",
+      "artist": "Luke Combs",
+      "duration": null,
+      "rank_2026": 15,
+      "peak": 12,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    },
+    {
+      "id": "16",
+      "title": "I Can't Love You Anymore",
+      "artist": "Ella Langley & Morgan Wallen",
+      "duration": null,
+      "rank_2026": 16,
+      "peak": 4,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    },
+    {
+      "id": "17",
+      "title": "Drop Dead",
+      "artist": "Olivia Rodrigo",
+      "duration": null,
+      "rank_2026": 17,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "release_year": 2026
+    },
+    {
+      "id": "18",
+      "title": "Babydoll",
+      "artist": "Dominic Fike",
+      "duration": null,
+      "rank_2026": 18,
+      "peak": 10,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    },
+    {
+      "id": "19",
+      "title": "Midnight Sun",
+      "artist": "Zara Larsson",
+      "duration": null,
+      "rank_2026": 19,
+      "peak": 12,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    },
+    {
+      "id": "20",
+      "title": "Back to Friends",
+      "artist": "sombr",
+      "duration": null,
+      "rank_2026": 20,
+      "peak": 7,
+      "weeks_at_1": 0,
+      "release_year": 2025
+    },
+    {
+      "id": "21",
+      "title": "Hate That I Made You Love Me",
+      "artist": "Ariana Grande",
+      "duration": null,
+      "rank_2026": 21,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "release_year": 2026
+    },
+    {
+      "id": "22",
+      "title": "I Knew It, I Knew You",
+      "artist": "Taylor Swift",
+      "duration": null,
+      "rank_2026": 22,
+      "peak": 1,
+      "weeks_at_1": 2,
+      "release_year": 2026
+    },
+    {
+      "id": "23",
+      "title": "Janice STFU",
+      "artist": "Drake",
+      "duration": null,
+      "rank_2026": 23,
+      "peak": 1,
+      "weeks_at_1": 2,
+      "release_year": 2026
+    },
+    {
+      "id": "24",
+      "title": "Sleepless in a Hotel Room",
+      "artist": "Luke Combs",
+      "duration": null,
+      "rank_2026": 24,
+      "peak": 11,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    },
+    {
+      "id": "25",
+      "title": "Earrings",
+      "artist": "Malcolm Todd",
+      "duration": null,
+      "rank_2026": 25,
+      "peak": 17,
+      "weeks_at_1": 0,
+      "release_year": 2026
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# Virtual environments & packaging
+.venv/
+venv/
+.dist/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS & Editor artifacts
+.DS_Store
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+
+# Audio files & stems (never commit copyrighted audio or renders)
+audio/
+projects/*/audio/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.opus
+*.aac
+
+# Generated analysis caches, lyrics transcripts, beats & large intermediate JSONs
+/analysis/
+projects/*/analysis/cache/
+projects/*/analysis/beats/
+projects/*/analysis/lyrics/
+projects/*/analysis/unified/
+projects/*/analysis/plan.json
+projects/*/analysis/vocal_*.json
+projects/*/analysis/editor/cache/
+projects/*/analysis/editor/cues_*.json
+projects/*/analysis/editor/cues_*.csv
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Third-party tools & local model weights
+tools/
+checkpoints/

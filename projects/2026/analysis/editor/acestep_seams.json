@@ -1,0 +1,124 @@
+{
+  "bpm": 122.0,
+  "key": "D major",
+  "sections": [
+    {
+      "name": "Intro \u2014 Ultra-Locked Opening",
+      "style": "intro",
+      "start": 0.0,
+      "end": 15.738,
+      "first_vocal_start": 2.259,
+      "last_vocal_end": 12.605
+    },
+    {
+      "name": "Verse 1 \u2014 Falling Fast (Locked!)",
+      "style": "verse",
+      "start": 15.738,
+      "end": 43.279,
+      "first_vocal_start": 15.738,
+      "last_vocal_end": 37.022
+    },
+    {
+      "name": "Chorus 1 \u2014 12-GPU Peak Lock",
+      "style": "chorus",
+      "start": 43.279,
+      "end": 62.951,
+      "first_vocal_start": 43.716,
+      "last_vocal_end": 58.978
+    },
+    {
+      "name": "Verse 2 \u2014 Heartbreak Pocket",
+      "style": "verse",
+      "start": 62.951,
+      "end": 86.557,
+      "first_vocal_start": 63.079,
+      "last_vocal_end": 81.739
+    },
+    {
+      "name": "Chorus 2 \u2014 Euphoric Lift",
+      "style": "chorus",
+      "start": 86.557,
+      "end": 110.164,
+      "first_vocal_start": 86.405,
+      "last_vocal_end": 107.126
+    },
+    {
+      "name": "Bridge \u2014 Soaring Half-Time",
+      "style": "bridge",
+      "start": 110.164,
+      "end": 125.902,
+      "first_vocal_start": 110.681,
+      "last_vocal_end": 122.956
+    },
+    {
+      "name": "Final Chorus \u2014 All-Star Climax",
+      "style": "climax",
+      "start": 125.902,
+      "end": 153.443,
+      "first_vocal_start": 126.131,
+      "last_vocal_end": 148.838
+    }
+  ],
+  "seams": [
+    {
+      "index": 0,
+      "from_section": "Intro \u2014 Ultra-Locked Opening",
+      "to_section": "Verse 1 \u2014 Falling Fast (Locked!)",
+      "boundary_s": 15.738,
+      "seam_start": 12.485,
+      "seam_end": 15.788,
+      "vocal_safe": true,
+      "caption": "seamless studio pop megamix transition from intro into verse, 122 BPM D major, drum fill, synth riser, bass glide, radio pop glue, instrumental only"
+    },
+    {
+      "index": 1,
+      "from_section": "Verse 1 \u2014 Falling Fast (Locked!)",
+      "to_section": "Chorus 1 \u2014 12-GPU Peak Lock",
+      "boundary_s": 43.279,
+      "seam_start": 39.345,
+      "seam_end": 43.766,
+      "vocal_safe": true,
+      "caption": "seamless studio pop megamix transition from verse into chorus, 122 BPM D major, drum fill, synth riser, bass glide, radio pop glue, instrumental only"
+    },
+    {
+      "index": 2,
+      "from_section": "Chorus 1 \u2014 12-GPU Peak Lock",
+      "to_section": "Verse 2 \u2014 Heartbreak Pocket",
+      "boundary_s": 62.951,
+      "seam_start": 59.017,
+      "seam_end": 63.129,
+      "vocal_safe": true,
+      "caption": "seamless studio pop megamix transition from chorus into verse, 122 BPM D major, drum fill, synth riser, bass glide, radio pop glue, instrumental only"
+    },
+    {
+      "index": 3,
+      "from_section": "Verse 2 \u2014 Heartbreak Pocket",
+      "to_section": "Chorus 2 \u2014 Euphoric Lift",
+      "boundary_s": 86.557,
+      "seam_start": 82.623,
+      "seam_end": 86.455,
+      "vocal_safe": true,
+      "caption": "seamless studio pop megamix transition from verse into chorus, 122 BPM D major, drum fill, synth riser, bass glide, radio pop glue, instrumental only"
+    },
+    {
+      "index": 4,
+      "from_section": "Chorus 2 \u2014 Euphoric Lift",
+      "to_section": "Bridge \u2014 Soaring Half-Time",
+      "boundary_s": 110.164,
+      "seam_start": 107.006,
+      "seam_end": 110.731,
+      "vocal_safe": true,
+      "caption": "seamless studio pop megamix transition from chorus into bridge, 122 BPM D major, drum fill, synth riser, bass glide, radio pop glue, instrumental only"
+    },
+    {
+      "index": 5,
+      "from_section": "Bridge \u2014 Soaring Half-Time",
+      "to_section": "Final Chorus \u2014 All-Star Climax",
+      "boundary_s": 125.902,
+      "seam_start": 122.836,
+      "seam_end": 126.181,
+      "vocal_safe": true,
+      "caption": "seamless studio pop megamix transition from bridge into climax, 122 BPM D major, drum fill, synth riser, bass glide, radio pop glue, instrumental only"
+    }
+  ]
+}

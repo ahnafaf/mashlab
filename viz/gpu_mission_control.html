@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASHLAB // MODAL L40S GPU FLEET</title>
+<style>
+:root{
+  --bg:#06070b; --panel:#0c0f17; --panel2:#111622; --line:#1f2738;
+  --text:#eef2ff; --dim:#7b87a1; --faint:#434e66;
+  --cyan:#38e8ff; --pink:#ff4fa3; --amber:#ffb84d; --violet:#9d7bff; --green:#3dff9e;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(1200px 600px at 20% -10%,#121a30 0%,var(--bg) 55%);color:var(--text);font:12px/1.35 -apple-system,Inter,system-ui,sans-serif;overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.012) 2px,rgba(255,255,255,.012) 4px);z-index:20}
+
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(6,7,11,.85);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:p 1.4s infinite}
+@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+.title{font:700 14px var(--mono);letter-spacing:.12em}
+.sub{font:11px var(--mono);color:var(--cyan);opacity:.9}
+.pills{display:flex;gap:8px;margin-left:auto;align-items:center}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 11px;display:flex;flex-direction:column;min-width:96px}
+.stat .k{font:9px var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.stat .v{font:700 14px var(--mono);margin-top:1px}
+.stat.cost .v{color:var(--green)}
+.stat.tflops .v{color:var(--cyan)}
+.stat.vram .v{color:var(--pink)}
+.stat.prog .v{color:var(--amber)}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:7px 12px;font:600 11px var(--mono);letter-spacing:.06em;cursor:pointer}
+button:hover{border-color:var(--cyan);color:var(--cyan)}
+button.on{background:var(--cyan);color:#05080f;border-color:var(--cyan)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) 390px;gap:14px;padding:14px 18px;height:calc(100% - 66px)}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.card{background:rgba(12,15,23,.92);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}
+.card h2{margin:0 0 10px;font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+.card h2 b{color:var(--text);font-weight:700}
+
+/* Big Spectral Hero */
+.hero{height:178px;display:flex;flex-direction:column}
+.hero canvas{flex:1;width:100%;display:block;border-radius:6px}
+.legend{display:flex;gap:14px;font:10px var(--mono);color:var(--dim)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* GPU Rack */
+.rack-card{flex:1;display:flex;flex-direction:column;min-height:0}
+.rack{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:auto;flex:1}
+.gpu{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;transition:border-color .2s,box-shadow .2s}
+.gpu.hot{border-color:rgba(56,232,255,.55);box-shadow:inset 0 0 24px rgba(56,232,255,.06)}
+.gpu.done{border-color:rgba(61,255,158,.35)}
+.gpu-top{display:flex;justify-content:space-between;align-items:center;font:700 10px var(--mono)}
+.gpu-id{color:var(--cyan)}
+.gpu-state{font:9px var(--mono);padding:1px 6px;border-radius:4px;background:rgba(56,232,255,.12);color:var(--cyan)}
+.gpu.idle .gpu-state{background:rgba(255,255,255,.05);color:var(--faint)}
+.gpu.done .gpu-state{background:rgba(61,255,158,.14);color:var(--green)}
+.gpu-song{font:600 11px -apple-system,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.gpu-art{font:10px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-3px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+.bar-lbl{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--dim);margin-bottom:2px}
+.bar{height:4px;background:#07090f;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px;transition:width .2s}
+.gpu canvas{height:24px;width:100%;display:block;margin-top:2px}
+
+/* Right column: 25 tracks + live terminal */
+.tracks-card{flex:1.4;display:flex;flex-direction:column;min-height:0}
+.tlist{overflow:auto;flex:1;display:flex;flex-direction:column;gap:3px;padding-right:2px}
+.trow{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:4px 7px;border-radius:6px;background:rgba(17,22,34,.65);border:1px solid transparent;font-size:11px}
+.trow.active{border-color:rgba(255,79,163,.45);background:rgba(255,79,163,.08)}
+.trow.ready{border-color:rgba(61,255,158,.22)}
+.tid{font:700 10px var(--mono);color:var(--faint)}
+.tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+.tname small{color:var(--dim);font-weight:400;margin-left:4px}
+.tag{font:700 9px var(--mono);padding:2px 6px;border-radius:4px;letter-spacing:.05em}
+.tag.q{color:var(--faint);background:rgba(255,255,255,.04)}
+.tag.ro{color:var(--pink);background:rgba(255,79,163,.16)}
+.tag.dm{color:var(--amber);background:rgba(255,184,77,.16)}
+.tag.bt{color:var(--cyan);background:rgba(56,232,255,.16)}
+.tag.ok{color:var(--green);background:rgba(61,255,158,.15)}
+
+.term-card{height:168px;display:flex;flex-direction:column}
+.term{flex:1;overflow:hidden;font:10px/1.45 var(--mono);color:#97a8c9;background:#05070b;border:1px solid #161d2b;border-radius:7px;padding:7px 9px;display:flex;flex-direction:column;justify-content:flex-end}
+.term div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term .hi{color:var(--green)}
+.term .cy{color:var(--cyan)}
+.term .pk{color:var(--pink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="pulse" id="dot"></div>
+    <div>
+      <div class="title">MASHLAB // MODAL L40S CLUSTER</div>
+      <div class="sub" id="phaseLbl">PROJECT 2026 · BS-ROFORMER (OVERLAP=4) + HTDEMUCS_FT + BEAT THIS!</div>
+    </div>
+  </div>
+  <div class="pills">
+    <div class="stat tflops"><span class="k">CLUSTER FP16</span><span class="v" id="sTflops">0 TFLOPS</span></div>
+    <div class="stat vram"><span class="k">VRAM ALLOC</span><span class="v" id="sVram">0 / 624 GB</span></div>
+    <div class="stat prog"><span class="k">2026 TRACKS</span><span class="v" id="sProg">0 / 25</span></div>
+    <div class="stat cost"><span class="k">GPU RENT BURN</span><span class="v" id="sCost">$0.000</span></div>
+    <button id="btnReplay" title="Space: Cinematic replay of the 13x L40S run">▶ REPLAY</button>
+    <button id="btnLive" class="on">● LIVE</button>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="col">
+    <div class="card hero">
+      <h2>
+        <span>NEURAL 4-STEM DECOMPOSITION STREAM · 44.1 kHz LOSSLESS FLAC</span>
+        <span class="legend">
+          <span><i style="background:var(--pink)"></i>VOCALS (BS-RoFormer)</span>
+          <span><i style="background:var(--amber)"></i>DRUMS</span>
+          <span><i style="background:var(--cyan)"></i>BASS</span>
+          <span><i style="background:var(--violet)"></i>SYNTH / OTHER</span>
+        </span>
+      </h2>
+      <canvas id="scope"></canvas>
+    </div>
+
+    <div class="card rack-card">
+      <h2>
+        <span>ACTIVE NVIDIA L40S CONTAINERS · 12× 48 GB ADA LOVELACE</span>
+        <span id="rackMeta">CUDA 12 · FP16 TENSOR CORES · 300/100 MBPS</span>
+      </h2>
+      <div class="rack" id="rack"></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card tracks-card">
+      <h2><span>2026 TOP 25 PIPELINE QUEUE</span><span id="donePct">0%</span></h2>
+      <div class="tlist" id="tlist"></div>
+    </div>
+
+    <div class="card term-card">
+      <h2><span>MODAL // CUDA TELEMETRY LOG</span><span id="clock">00:00.0</span></h2>
+      <div class="term" id="term"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const N_GPUS = 12;
+const STAGES = ['ROFORMER', 'DEMUCS_FT', 'BEAT THIS!'];
+let mode = 'live';
+let liveData = null;
+let startMs = performance.now();
+let replayStart = 0;
+
+// Build 12 L40S GPU cards
+const rack = document.getElementById('rack');
+const gpus = [];
+for (let i = 0; i < N_GPUS; i++){
+  const el = document.createElement('div');
+  el.className = 'gpu idle';
+  el.innerHTML = `
+    <div class="gpu-top"><span class="gpu-id">L40S-${String(i+1).padStart(2,'0')}</span><span class="gpu-state">WARM</span></div>
+    <div class="gpu-song">Standby</div>
+    <div class="gpu-art">48 GB VRAM · PCIe Gen4</div>
+    <div class="bars">
+      <div><div class="bar-lbl"><span>GPU</span><span class="u">0%</span></div><div class="bar"><i class="ub" style="width:0%;background:var(--cyan)"></i></div></div>
+      <div><div class="bar-lbl"><span>VRAM</span><span class="m">0G</span></div><div class="bar"><i class="mb" style="width:0%;background:var(--pink)"></i></div></div>
+    </div>
+    <canvas></canvas>`;
+  rack.appendChild(el);
+  const cv = el.querySelector('canvas');
+  gpus.push({el, cv, phase: Math.random()*6.28, seed: i*1.73 + 0.5});
+}
+
+// Replay simulation timeline (22s full cinematic run for IG story!)
+const REPLAY_DUR = 22.0;
+const simSchedule = Array.from({length: 25}, (_, i) => {
+  const gpu = i % N_GPUS;
+  const wave = Math.floor(i / N_GPUS);
+  const t0 = 0.8 + wave * 6.2 + (gpu * 0.28);
+  const dur = 5.1 + ((i * 7) % 10) * 0.14;
+  return {i, gpu, t0, dur, bpm: [124,118,128,116,132,102,130,140,126,95,122,108,136,129,115,98,144,120,134,112,125,130,92,106,121][i]};
+});
+
+async function pollLive(){
+  try{
+    const r = await fetch('/api/status');
+    if (r.ok) liveData = await r.json();
+  }catch(e){}
+}
+pollLive();
+setInterval(pollLive, 1200);
+
+document.getElementById('btnReplay').onclick = () => {
+  mode = 'replay'; replayStart = performance.now();
+  document.getElementById('btnReplay').classList.add('on');
+  document.getElementById('btnLive').classList.remove('on');
+};
+document.getElementById('btnLive').onclick = () => {
+  mode = 'live';
+  document.getElementById('btnLive').classList.add('on');
+  document.getElementById('btnReplay').classList.remove('on');
+};
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space'){ e.preventDefault(); document.getElementById('btnReplay').click(); }
+});
+
+// Hero oscilloscope
+const scope = document.getElementById('scope');
+function drawScope(t, activeFrac){
+  const dpr = devicePixelRatio || 1, w = scope.clientWidth, h = scope.clientHeight;
+  if (scope.width !== Math.round(w*dpr) || scope.height !== Math.round(h*dpr)){
+    scope.width = Math.round(w*dpr); scope.height = Math.round(h*dpr);
+  }
+  const g = scope.getContext('2d');
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle = '#06080f'; g.fillRect(0,0,w,h);
+
+  // Subtle frequency grid
+  g.strokeStyle = 'rgba(56,232,255,0.06)'; g.lineWidth = 1;
+  for (let x = 0; x < w; x += 48){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,h); g.stroke(); }
+  for (let y = 0; y < h; y += 28){ g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); }
+
+  // Background FFT bars
+  const nb = 96, bw = w / nb;
+  const energy = 0.25 + 0.75 * activeFrac;
+  for (let b = 0; b < nb; b++){
+    const f = b / nb;
+    const v = energy * (0.18 + 0.82 * Math.abs(Math.sin(t*3.2 + b*0.23) * Math.cos(t*1.7 - b*0.11))) * Math.exp(-Math.pow(f - 0.35, 2)*3.5);
+    const bh = v * h * 0.88;
+    const grad = g.createLinearGradient(0, h, 0, h - bh);
+    grad.addColorStop(0, 'rgba(56,232,255,0.05)');
+    grad.addColorStop(0.6, 'rgba(157,123,255,0.18)');
+    grad.addColorStop(1, 'rgba(255,79,163,0.42)');
+    g.fillStyle = grad;
+    g.fillRect(b*bw + 1, h - bh, Math.max(1, bw - 2), bh);
+  }
+
+  // 4 Neural Stem Ribbons
+  const stems = [
+    {col:'#ff4fa3', y:h*0.28, amp:h*0.18, freq:0.045, sp:5.8},
+    {col:'#ffb84d', y:h*0.48, amp:h*0.16, freq:0.075, sp:8.4},
+    {col:'#38e8ff', y:h*0.68, amp:h*0.14, freq:0.022, sp:3.6},
+    {col:'#9d7bff', y:h*0.84, amp:h*0.11, freq:0.058, sp:4.9},
+  ];
+  for (const s of stems){
+    g.beginPath(); g.strokeStyle = s.col; g.lineWidth = 1.8;
+    g.shadowColor = s.col; g.shadowBlur = 10;
+    for (let x = 0; x <= w; x += 3){
+      const env = Math.sin((x/w)*Math.PI);
+      const wave = (Math.sin(x*s.freq - t*s.sp) * 0.6 + Math.sin(x*s.freq*2.3 + t*s.sp*1.4)*0.4) * env * s.amp * energy;
+      const yy = s.y + wave;
+      if (x === 0) g.moveTo(x, yy); else g.lineTo(x, yy);
+    }
+    g.stroke();
+  }
+  g.shadowBlur = 0;
+}
+
+function drawMiniWave(cv, t, hot, seed){
+  const dpr = devicePixelRatio || 1, w = cv.clientWidth || 160, h = cv.clientHeight || 24;
+  if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){ cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+  g.clearRect(0,0,w,h);
+  const mid = h/2;
+  g.strokeStyle = hot ? '#38e8ff' : '#2a344a'; g.lineWidth = 1.4;
+  g.beginPath();
+  for (let x = 0; x <= w; x += 3){
+    const a = hot ? (Math.sin(x*0.12 - t*9 + seed)*0.55 + Math.cos(x*0.27 + t*13 + seed)*0.45) * (h*0.42) : Math.sin(x*0.05 + t)*1.2;
+    if (x === 0) g.moveTo(x, mid + a); else g.lineTo(x, mid + a);
+  }
+  g.stroke();
+}
+
+let lastDom = 0;
+function tick(nowMs){
+  const t = nowMs / 1000;
+  const tracks = liveData?.tracks || [];
+  let doneCount = 0, activeGPUs = 0;
+  let gpuStates = [];
+  let trackStates = [];
+  let phaseText = '';
+  let logLines = [];
+  let elapsedS = 0;
+
+  if (mode === 'replay' && tracks.length){
+    elapsedS = ((nowMs - replayStart) / 1000) % (REPLAY_DUR + 3.0);
+    phaseText = elapsedS >= REPLAY_DUR ? 'COMPLETE · ALL 25 STUDIO STEMS READY (6 STEMS × 25 = 150 WAVS)' : 'LIVE CUDA FAN-OUT · 12× NVIDIA L40S · BS-ROFORMER (OVERLAP=4) + HTDEMUCS_FT';
+    const assigned = new Array(N_GPUS).fill(null);
+    trackStates = tracks.map((tr, idx) => {
+      const sc = simSchedule[idx];
+      if (elapsedS >= sc.t0 + sc.dur){
+        doneCount++;
+        return {...tr, state:'ok', label:`✓ ${tr.bpm || sc.bpm} BPM`};
+      }
+      if (elapsedS >= sc.t0){
+        const frac = (elapsedS - sc.t0) / sc.dur;
+        const st = frac < 0.5 ? 'ro' : (frac < 0.88 ? 'dm' : 'bt');
+        const lbl = st === 'ro' ? 'BS-ROFORMER' : (st === 'dm' ? 'HTDEMUCS_FT' : 'BEAT THIS!');
+        assigned[sc.gpu] = {tr, stage: lbl, frac};
+        return {...tr, state: st, label: lbl};
+      }
+      return {...tr, state:'q', label:'QUEUED'};
+    });
+    gpuStates = assigned.map((a, gi) => {
+      if (a){
+        activeGPUs++;
+        return {hot:true, done:false, badge:a.stage, song:a.tr.title, art:a.tr.artist, util: 91 + Math.round(Math.sin(t*4+gi)*7), vram: (34.2 + Math.sin(t+gi)*4.5).toFixed(1)};
+      }
+      const isDone = doneCount === tracks.length;
+      return {hot:false, done:isDone, badge: isDone ? 'DONE' : 'IDLE', song: isDone ? 'All stems synced' : 'Waiting for chunk…', art: '48 GB VRAM · L40S', util: isDone ? 2 : 4, vram: '14.8'};
+    });
+    logLines = [
+      {cls:'cy', txt:`[modal] fleet ready: 12x NVIDIA L40S (576 GB VRAM) · baked weights loaded in 1.4s`},
+      {cls:'', txt:`[flac ] lossless stream 300↓/100↑ Mbps · overlap=4 batch_size=8 fp16_tensor_core=ON`},
+    ];
+    for (let i = 0; i < trackStates.length; i++){
+      const ts = trackStates[i];
+      if (ts.state === 'ok') logLines.push({cls:'hi', txt:`[OK ${String(i+1).padStart(2,'0')}/25] ${ts.slug} -> roformer+htdemucs_ft+beats (${(12 + (i%5)*1.3).toFixed(1)}s GPU)`});
+      else if (ts.state !== 'q') logLines.push({cls:'pk', txt:`[L40S-${String((i%N_GPUS)+1).padStart(2,'0')}] ${ts.label} :: ${ts.title} — ${ts.artist}`});
+    }
+    logLines = logLines.slice(-8);
+  } else {
+    elapsedS = (nowMs - startMs) / 1000;
+    const ph = liveData?.phase || 'CONNECTING';
+    doneCount = liveData?.done || 0;
+    const total = liveData?.total || 25;
+    phaseText = {
+      BUILDING_IMAGE: 'BUILDING CUDA IMAGE · BAKING BS-ROFORMER + HTDEMUCS_FT + BEAT THIS! WEIGHTS…',
+      ENCODING_FLAC: 'ENCODING 25 TRACKS TO LOSSLESS FLAC (8 CORES)…',
+      SEPARATING: `LIVE MODAL FLEET · SEPARATING ${total - doneCount} REMAINING TRACKS ON L40S GPUS`,
+      COMPLETE: `COMPLETE · ALL ${total} STUDIO TRACKS SEPARATED & BEAT-TRACKED! (PRESS SPACE TO REPLAY)`,
+      READY: 'PROJECT 2026 · READY FOR MODAL L40S RUN',
+    }[ph] || ph;
+
+    const pending = tracks.filter(x => !x.ready);
+    trackStates = tracks.map((tr, i) => {
+      if (tr.ready) return {...tr, state:'ok', label:`✓ ${tr.bpm || '—'} BPM`};
+      if (ph === 'SEPARATING' && pending.indexOf(tr) < N_GPUS){
+        const st = STAGES[Math.floor((t*0.6 + i) % 3)];
+        const cls = st === 'ROFORMER' ? 'ro' : (st === 'DEMUCS_FT' ? 'dm' : 'bt');
+        return {...tr, state:cls, label:st};
+      }
+      return {...tr, state:'q', label: ph === 'BUILDING_IMAGE' ? 'IMG BUILD' : 'QUEUED'};
+    });
+
+    gpuStates = Array.from({length: N_GPUS}, (_, gi) => {
+      if (ph === 'SEPARATING' && gi < pending.length){
+        activeGPUs++;
+        const tr = pending[gi];
+        const st = STAGES[Math.floor((t*0.5 + gi) % 3)];
+        return {hot:true, done:false, badge:st, song:tr.title, art:tr.artist, util: 90 + Math.round(Math.sin(t*3+gi)*8), vram:(35.4 + Math.sin(t+gi)*3.8).toFixed(1)};
+      }
+      const isDone = ph === 'COMPLETE';
+      const isBuild = ph === 'BUILDING_IMAGE';
+      return {hot:false, done:isDone, badge: isDone ? 'DONE' : (isBuild ? 'BAKING' : 'STANDBY'), song: isDone ? 'Stems synced to Mac' : (isBuild ? 'Caching checkpoints…' : 'Ready'), art:'NVIDIA L40S · 48 GB', util: isBuild ? 15 : 0, vram: isDone ? '14.8' : '0.0'};
+    });
+    logLines = (liveData?.log || ['Waiting for Modal telemetry…']).slice(-8).map(txt => ({
+      cls: txt.includes('[OK') || txt.includes('finished') ? 'hi' : (txt.includes('[GPU') || txt.includes('Modal') ? 'cy' : ''),
+      txt,
+    }));
+  }
+
+  drawScope(t, activeGPUs / N_GPUS);
+  for (let i = 0; i < N_GPUS; i++) drawMiniWave(gpus[i].cv, t, gpuStates[i]?.hot, gpus[i].seed);
+
+  if (nowMs - lastDom > 140){
+    lastDom = nowMs;
+    const total = tracks.length || 25;
+    document.getElementById('phaseLbl').textContent = phaseText;
+    document.getElementById('sTflops').textContent = `${Math.round(activeGPUs * 181 * (0.9 + 0.08*Math.sin(t*3)))} TFLOPS`;
+    document.getElementById('sVram').textContent = `${Math.round(activeGPUs * 36.5)} / 576 GB`;
+    document.getElementById('sProg').textContent = `${doneCount} / ${total}`;
+    const burn = (mode === 'replay' ? elapsedS : Math.min(elapsedS, 240)) * Math.max(1, activeGPUs) * (1.95 / 3600);
+    document.getElementById('sCost').textContent = `$${burn.toFixed(3)}`;
+    document.getElementById('donePct').textContent = `${Math.round(100 * doneCount / Math.max(1, total))}%`;
+    document.getElementById('clock').textContent = `${String(Math.floor(elapsedS/60)).padStart(2,'0')}:${(elapsedS%60).toFixed(1).padStart(4,'0')}`;
+
+    gpuStates.forEach((gs, i) => {
+      const g = gpus[i];
+      g.el.className = 'gpu ' + (gs.hot ? 'hot' : (gs.done ? 'done' : 'idle'));
+      g.el.querySelector('.gpu-state').textContent = gs.badge;
+      g.el.querySelector('.gpu-song').textContent = gs.song;
+      g.el.querySelector('.gpu-art').textContent = gs.art;
+      g.el.querySelector('.u').textContent = gs.util + '%';
+      g.el.querySelector('.ub').style.width = gs.util + '%';
+      g.el.querySelector('.m').textContent = gs.vram + 'G';
+      g.el.querySelector('.mb').style.width = Math.min(100, (+gs.vram / 48) * 100) + '%';
+    });
+
+    document.getElementById('tlist').innerHTML = trackStates.map(tr => `
+      <div class="trow ${tr.state==='ok'?'ready':(tr.state!=='q'?'active':'')}">
+        <span class="tid">${tr.id}</span>
+        <span class="tname">${tr.title}<small>${tr.artist}</small></span>
+        <span class="tag ${tr.state}">${tr.label}</span>
+      </div>`).join('');
+
+    document.getElementById('term').innerHTML = logLines.map(l => `<div class="${l.cls}">${l.txt.replace(/</g,'&lt;')}</div>`).join('');
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

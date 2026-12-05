@@ -1,0 +1,973 @@
+{
+  "basis": "As of 2026-11-21 the official Billboard Year-End Hot 100 for 2026 is NOT yet published (billboard.com/charts/year-end/2026/hot-100-songs/ returned an empty page; the default year-end page still shows 2025, led by 'Die With a Smile'), and no Billboard mid-year Hot 100 list or Spotify Wrapped 2026 was found. This is a proxy built from all 52 official weekly Billboard Hot 100 charts dated 2025-10-25 through 2026-10-17, scraped from billboard.com. That window mirrors the 2025 Year-End tracking period (charts dated Oct 26, 2024 to Oct 18, 2025) shifted by one year; the exact 2026 cutoff was not confirmed. Each chart week a song scored exp(-0.025 x position), summed across the window. That weighting was picked by back-testing against the real 2025 Year-End Hot 100, using the 52 weekly charts from its own tracking window. On that test it got 24 of the actual top 25 and 95 of the actual top 100, with a mean rank error of about 1.8 places in the top 25 and about 7 places across the top 100. A plain 101-minus-position score got 24 and 92 with larger errors, and r^-0.5 got 97 of 100 but ordered the top 25 worse. Weekly #1s were cross-checked against Wikipedia's 'List of Billboard Hot 100 number ones of 2026', which matched every week. The top of the list was cross-checked against Luminate's 2026 Midyear Report US top 10 songs by on-demand audio streams, which is consistent: Choosin' Texas is #1 by a wide margin and Man I Need is #2. Caveats: (1) real Year-End rankings use Billboard's unpublished points (streams, airplay, sales), so the order is an estimate. Back-testing suggests the top ~15 is reliable within a few spots, while positions 60-100 can move 5-15 places and roughly 5 songs near the bottom may differ. The method tends to under-rank songs that were very strong late in the window. (2) Five holiday catalog songs land at #64-#98, because Billboard's Year-End does include them (Jingle Bell Rock was #81 in 2025). They are flagged in evidence and probably belong outside the mashup pool. (3) Titles and credits are Billboard's chart listings, with small words lowercased (e.g. 'The Fate of Ophelia'). Some official stylizations differ, e.g. Spotify lowercases 'hate that i made you love me' and sombr's 'back to friends'. 'Dracula' is the charting JENNIE remix. (4) 'peak' is the best Hot 100 position in the scraped data (charts dated 2024-10-26 to 2026-11-21). 'weeks_at_1' is the total weeks at #1 in that span, null for holiday songs whose #1 history predates the data. (5) 'release_year' is ESTIMATED from the Hot 100 debut date minus about 2 weeks of tracking lag, not checked against release metadata. Holiday songs use their well-known original release years. (6) Songs that broke after mid-October 2026 are excluded by design, for example Tate McRae's 'Housewife' (peak #2), 'Nicole Kidman' by Adéla (peak #6) and Michael Jackson's 'Thriller' (re-peak #2). Taylor Swift's 'Patient Zero' (3 weeks at #1, Oct 2026) had only 2 chart weeks inside the window (Oct 10 and Oct 17), ranks about 219th on window points, and is excluded.",
+  "sources_consulted": [
+    "https://www.billboard.com/charts/year-end/2026/hot-100-songs/",
+    "https://www.billboard.com/charts/year-end/hot-100-songs/",
+    "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2026",
+    "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_top-ten_singles_in_2026",
+    "https://luminatedata.com/wp-content/uploads/2026/07/Midyear-REPORT-2026-0714-compressed.pdf",
+    "https://luminatedata.com/blog/luminate-2026-midyear-report-trends-in-music-television-film/",
+    "https://ratingsgamemusic.com/2025/12/09/lady-gaga-tops-2025-hot-100-year-end-chart-with-die-with-a-smile/",
+    "https://newsroom.spotify.com/2026-09-03/songs-of-summer-reveal/",
+    "https://www.billboard.com/charts/hot-100/2025-10-25/",
+    "https://www.billboard.com/charts/hot-100/2025-11-01/",
+    "https://www.billboard.com/charts/hot-100/2025-11-08/",
+    "https://www.billboard.com/charts/hot-100/2025-11-15/",
+    "https://www.billboard.com/charts/hot-100/2025-11-22/",
+    "https://www.billboard.com/charts/hot-100/2025-11-29/",
+    "https://www.billboard.com/charts/hot-100/2025-12-06/",
+    "https://www.billboard.com/charts/hot-100/2025-12-13/",
+    "https://www.billboard.com/charts/hot-100/2025-12-20/",
+    "https://www.billboard.com/charts/hot-100/2025-12-27/",
+    "https://www.billboard.com/charts/hot-100/2026-01-03/",
+    "https://www.billboard.com/charts/hot-100/2026-01-10/",
+    "https://www.billboard.com/charts/hot-100/2026-01-17/",
+    "https://www.billboard.com/charts/hot-100/2026-01-24/",
+    "https://www.billboard.com/charts/hot-100/2026-01-31/",
+    "https://www.billboard.com/charts/hot-100/2026-02-07/",
+    "https://www.billboard.com/charts/hot-100/2026-02-14/",
+    "https://www.billboard.com/charts/hot-100/2026-02-21/",
+    "https://www.billboard.com/charts/hot-100/2026-02-28/",
+    "https://www.billboard.com/charts/hot-100/2026-03-07/",
+    "https://www.billboard.com/charts/hot-100/2026-03-14/",
+    "https://www.billboard.com/charts/hot-100/2026-03-21/",
+    "https://www.billboard.com/charts/hot-100/2026-03-28/",
+    "https://www.billboard.com/charts/hot-100/2026-04-04/",
+    "https://www.billboard.com/charts/hot-100/2026-04-11/",
+    "https://www.billboard.com/charts/hot-100/2026-04-18/",
+    "https://www.billboard.com/charts/hot-100/2026-04-25/",
+    "https://www.billboard.com/charts/hot-100/2026-05-02/",
+    "https://www.billboard.com/charts/hot-100/2026-05-09/",
+    "https://www.billboard.com/charts/hot-100/2026-05-16/",
+    "https://www.billboard.com/charts/hot-100/2026-05-23/",
+    "https://www.billboard.com/charts/hot-100/2026-05-30/",
+    "https://www.billboard.com/charts/hot-100/2026-06-06/",
+    "https://www.billboard.com/charts/hot-100/2026-06-13/",
+    "https://www.billboard.com/charts/hot-100/2026-06-20/",
+    "https://www.billboard.com/charts/hot-100/2026-06-27/",
+    "https://www.billboard.com/charts/hot-100/2026-07-04/",
+    "https://www.billboard.com/charts/hot-100/2026-07-11/",
+    "https://www.billboard.com/charts/hot-100/2026-07-18/",
+    "https://www.billboard.com/charts/hot-100/2026-07-25/",
+    "https://www.billboard.com/charts/hot-100/2026-08-01/",
+    "https://www.billboard.com/charts/hot-100/2026-08-08/",
+    "https://www.billboard.com/charts/hot-100/2026-08-15/",
+    "https://www.billboard.com/charts/hot-100/2026-08-22/",
+    "https://www.billboard.com/charts/hot-100/2026-08-29/",
+    "https://www.billboard.com/charts/hot-100/2026-09-05/",
+    "https://www.billboard.com/charts/hot-100/2026-09-12/",
+    "https://www.billboard.com/charts/hot-100/2026-09-19/",
+    "https://www.billboard.com/charts/hot-100/2026-09-26/",
+    "https://www.billboard.com/charts/hot-100/2026-10-03/",
+    "https://www.billboard.com/charts/hot-100/2026-10-10/",
+    "https://www.billboard.com/charts/hot-100/2026-10-17/",
+    "https://www.billboard.com/charts/hot-100/2026-10-24/",
+    "https://www.billboard.com/charts/hot-100/2026-10-31/",
+    "https://www.billboard.com/charts/hot-100/2026-11-07/",
+    "https://www.billboard.com/charts/hot-100/2026-11-14/",
+    "https://www.billboard.com/charts/hot-100/2026-11-21/",
+    "https://www.billboard.com/charts/hot-100/<date>/ for the 52 weekly charts 2024-10-26 to 2025-10-18 (back-test against the 2025 Year-End)"
+  ],
+  "songs": [
+    {
+      "rank": 1,
+      "title": "Choosin' Texas",
+      "artist": "Ella Langley",
+      "release_year": 2025,
+      "peak": 1,
+      "weeks_at_1": 28,
+      "evidence": "Proxy score 44.4: 51 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 24 wk(s) at #1 in window; Hot 100 debut in data 2025-11-01; Luminate H1-2026 US #1 on-demand audio (570.9M streams)"
+    },
+    {
+      "rank": 2,
+      "title": "Man I Need",
+      "artist": "Olivia Dean",
+      "release_year": 2025,
+      "peak": 2,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 42.2: 50 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2025-09-06; Luminate H1-2026 US #2 on-demand audio (340.2M streams)"
+    },
+    {
+      "rank": 3,
+      "title": "So Easy (To Fall in Love)",
+      "artist": "Olivia Dean",
+      "release_year": 2025,
+      "peak": 5,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 34.6: 50 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #5; Hot 100 debut in data 2025-10-11; Luminate H1-2026 US #10 on-demand audio (252.9M streams)"
+    },
+    {
+      "rank": 4,
+      "title": "I Just Might",
+      "artist": "Bruno Mars",
+      "release_year": 2026,
+      "peak": 1,
+      "weeks_at_1": 3,
+      "evidence": "Proxy score 32.2: 39 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 3 wk(s) at #1 in window; Hot 100 debut in data 2026-01-24; Luminate H1-2026 US #8 on-demand audio (267.3M streams)"
+    },
+    {
+      "rank": 5,
+      "title": "Dracula",
+      "artist": "Tame Impala & JENNIE",
+      "release_year": 2025,
+      "peak": 3,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 28.8: 52 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #5; Hot 100 debut in data 2025-10-11; charting version is the JENNIE remix"
+    },
+    {
+      "rank": 6,
+      "title": "Be Her",
+      "artist": "Ella Langley",
+      "release_year": 2026,
+      "peak": 2,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 27.4: 34 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2026-02-28; Luminate H1-2026 US #4 on-demand audio (289.1M streams)"
+    },
+    {
+      "rank": 7,
+      "title": "Golden",
+      "artist": "HUNTR/X: EJAE, Audrey Nuna & REI AMI",
+      "release_year": 2025,
+      "peak": 1,
+      "weeks_at_1": 8,
+      "evidence": "Proxy score 26.6: 31 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2025-07-05; Luminate H1-2026 US #6 on-demand audio (282.8M streams)"
+    },
+    {
+      "rank": 8,
+      "title": "Ordinary",
+      "artist": "Alex Warren",
+      "release_year": 2025,
+      "peak": 1,
+      "weeks_at_1": 10,
+      "evidence": "Proxy score 26.4: 30 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2025-02-22; Luminate H1-2026 US #3 on-demand audio (322.8M streams)"
+    },
+    {
+      "rank": 9,
+      "title": "The Fate of Ophelia",
+      "artist": "Taylor Swift",
+      "release_year": 2025,
+      "peak": 1,
+      "weeks_at_1": 10,
+      "evidence": "Proxy score 26.1: 31 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 9 wk(s) at #1 in window; Hot 100 debut in data 2025-10-18; Luminate H1-2026 US #9 on-demand audio (255.7M streams)"
+    },
+    {
+      "rank": 10,
+      "title": "Folded",
+      "artist": "Kehlani",
+      "release_year": 2025,
+      "peak": 6,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 25.1: 35 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #6; Hot 100 debut in data 2025-06-28"
+    },
+    {
+      "rank": 11,
+      "title": "Opalite",
+      "artist": "Taylor Swift",
+      "release_year": 2025,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "evidence": "Proxy score 23.0: 31 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 1 wk(s) at #1 in window; Hot 100 debut in data 2025-10-18"
+    },
+    {
+      "rank": 12,
+      "title": "Risk It All",
+      "artist": "Bruno Mars",
+      "release_year": 2026,
+      "peak": 4,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 22.9: 32 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #4; Hot 100 debut in data 2026-03-14"
+    },
+    {
+      "rank": 13,
+      "title": "Boston",
+      "artist": "Stella Lefty",
+      "release_year": 2026,
+      "peak": 2,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 19.2: 27 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2026-04-18"
+    },
+    {
+      "rank": 14,
+      "title": "Stateside",
+      "artist": "PinkPantheress With Zara Larsson",
+      "release_year": 2026,
+      "peak": 6,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 18.8: 31 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #6; Hot 100 debut in data 2026-01-17; Luminate H1-2026 US #7 on-demand audio (272.4M streams)"
+    },
+    {
+      "rank": 15,
+      "title": "Be By You",
+      "artist": "Luke Combs",
+      "release_year": 2026,
+      "peak": 12,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 18.6: 32 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #12; Hot 100 debut in data 2026-02-28"
+    },
+    {
+      "rank": 16,
+      "title": "I Can't Love You Anymore",
+      "artist": "Ella Langley & Morgan Wallen",
+      "release_year": 2026,
+      "peak": 4,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 18.6: 24 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #4; Hot 100 debut in data 2026-05-09"
+    },
+    {
+      "rank": 17,
+      "title": "Drop Dead",
+      "artist": "Olivia Rodrigo",
+      "release_year": 2026,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "evidence": "Proxy score 18.6: 25 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 1 wk(s) at #1 in window; Hot 100 debut in data 2026-05-02"
+    },
+    {
+      "rank": 18,
+      "title": "Babydoll",
+      "artist": "Dominic Fike",
+      "release_year": 2026,
+      "peak": 10,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 18.5: 35 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #13; Hot 100 debut in data 2026-02-21"
+    },
+    {
+      "rank": 19,
+      "title": "Midnight Sun",
+      "artist": "Zara Larsson",
+      "release_year": 2026,
+      "peak": 12,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 18.3: 38 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #13; Hot 100 debut in data 2026-01-31"
+    },
+    {
+      "rank": 20,
+      "title": "Back to Friends",
+      "artist": "sombr",
+      "release_year": 2025,
+      "peak": 7,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 16.9: 24 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #7; Hot 100 debut in data 2025-04-12"
+    },
+    {
+      "rank": 21,
+      "title": "Hate That I Made You Love Me",
+      "artist": "Ariana Grande",
+      "release_year": 2026,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "evidence": "Proxy score 16.7: 19 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 1 wk(s) at #1 in window; Hot 100 debut in data 2026-06-13"
+    },
+    {
+      "rank": 22,
+      "title": "I Knew It, I Knew You",
+      "artist": "Taylor Swift",
+      "release_year": 2026,
+      "peak": 1,
+      "weeks_at_1": 2,
+      "evidence": "Proxy score 15.8: 18 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 2 wk(s) at #1 in window; Hot 100 debut in data 2026-06-20"
+    },
+    {
+      "rank": 23,
+      "title": "Janice STFU",
+      "artist": "Drake",
+      "release_year": 2026,
+      "peak": 1,
+      "weeks_at_1": 2,
+      "evidence": "Proxy score 15.8: 21 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 2 wk(s) at #1 in window; Hot 100 debut in data 2026-05-30"
+    },
+    {
+      "rank": 24,
+      "title": "Sleepless in a Hotel Room",
+      "artist": "Luke Combs",
+      "release_year": 2026,
+      "peak": 11,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 15.1: 26 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #11; Hot 100 debut in data 2026-01-24"
+    },
+    {
+      "rank": 25,
+      "title": "Earrings",
+      "artist": "Malcolm Todd",
+      "release_year": 2026,
+      "peak": 17,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 14.8: 32 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #19; Hot 100 debut in data 2026-03-14"
+    },
+    {
+      "rank": 26,
+      "title": "Daisies",
+      "artist": "Justin Bieber",
+      "release_year": 2025,
+      "peak": 2,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 14.6: 21 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #6; Hot 100 debut in data 2025-07-26"
+    },
+    {
+      "rank": 27,
+      "title": "Where Is My Husband!",
+      "artist": "RAYE",
+      "release_year": 2025,
+      "peak": 11,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 14.3: 28 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #11; Hot 100 debut in data 2025-10-11"
+    },
+    {
+      "rank": 28,
+      "title": "Homewrecker",
+      "artist": "sombr",
+      "release_year": 2026,
+      "peak": 15,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 13.9: 26 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #15; Hot 100 debut in data 2026-02-21"
+    },
+    {
+      "rank": 29,
+      "title": "Yukon",
+      "artist": "Justin Bieber",
+      "release_year": 2025,
+      "peak": 12,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 13.7: 30 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #12; Hot 100 debut in data 2025-07-26"
+    },
+    {
+      "rank": 30,
+      "title": "E85",
+      "artist": "Don Toliver",
+      "release_year": 2026,
+      "peak": 15,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 13.3: 27 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #15; Hot 100 debut in data 2026-02-14"
+    },
+    {
+      "rank": 31,
+      "title": "Stupid Song",
+      "artist": "Olivia Rodrigo",
+      "release_year": 2026,
+      "peak": 3,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 12.7: 17 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #3; Hot 100 debut in data 2026-06-27"
+    },
+    {
+      "rank": 32,
+      "title": "Loving Life Again",
+      "artist": "Ella Langley",
+      "release_year": 2026,
+      "peak": 16,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 12.5: 29 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #19; Hot 100 debut in data 2026-04-04"
+    },
+    {
+      "rank": 33,
+      "title": "Die on This Hill",
+      "artist": "Sienna Spiro",
+      "release_year": 2025,
+      "peak": 19,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 12.4: 31 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #19; Hot 100 debut in data 2026-01-03"
+    },
+    {
+      "rank": 34,
+      "title": "The Cure",
+      "artist": "Olivia Rodrigo",
+      "release_year": 2026,
+      "peak": 5,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 11.8: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #5; Hot 100 debut in data 2026-06-06"
+    },
+    {
+      "rank": 35,
+      "title": "Mutt",
+      "artist": "Leon Thomas",
+      "release_year": 2025,
+      "peak": 6,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 11.7: 16 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #6; Hot 100 debut in data 2025-02-08"
+    },
+    {
+      "rank": 36,
+      "title": "Shabang",
+      "artist": "Drake",
+      "release_year": 2026,
+      "peak": 4,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 10.7: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #4; Hot 100 debut in data 2026-05-30"
+    },
+    {
+      "rank": 37,
+      "title": "Tit for Tat",
+      "artist": "Tate McRae",
+      "release_year": 2025,
+      "peak": 3,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 10.7: 24 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #20; Hot 100 debut in data 2025-10-11"
+    },
+    {
+      "rank": 38,
+      "title": "It Depends",
+      "artist": "Chris Brown Featuring Bryson Tiller",
+      "release_year": 2025,
+      "peak": 16,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 10.7: 22 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #16; Hot 100 debut in data 2025-08-09"
+    },
+    {
+      "rank": 39,
+      "title": "The Fall",
+      "artist": "Cody Johnson",
+      "release_year": 2025,
+      "peak": 26,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 10.3: 31 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #26; Hot 100 debut in data 2025-10-11"
+    },
+    {
+      "rank": 40,
+      "title": "Been By Now",
+      "artist": "Morgan Wallen",
+      "release_year": 2026,
+      "peak": 2,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 10.0: 11 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2026-08-08"
+    },
+    {
+      "rank": 41,
+      "title": "The Great Divide",
+      "artist": "Noah Kahan",
+      "release_year": 2026,
+      "peak": 6,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 9.9: 22 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #6; Hot 100 debut in data 2026-02-14"
+    },
+    {
+      "rank": 42,
+      "title": "American Girls",
+      "artist": "Harry Styles",
+      "release_year": 2026,
+      "peak": 4,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 9.6: 21 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #4; Hot 100 debut in data 2026-03-21"
+    },
+    {
+      "rank": 43,
+      "title": "iloveitiloveitiloveit",
+      "artist": "Bella Kay",
+      "release_year": 2026,
+      "peak": 17,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 9.5: 26 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #17; Hot 100 debut in data 2026-02-28"
+    },
+    {
+      "rank": 44,
+      "title": "Freakin' Out",
+      "artist": "Dexter And The Moonrocks",
+      "release_year": 2026,
+      "peak": 33,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 9.5: 29 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #33; Hot 100 debut in data 2026-04-04"
+    },
+    {
+      "rank": 45,
+      "title": "I Got Better",
+      "artist": "Morgan Wallen",
+      "release_year": 2025,
+      "peak": 7,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 9.5: 13 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #9; Hot 100 debut in data 2025-05-31"
+    },
+    {
+      "rank": 46,
+      "title": "Elizabeth Taylor",
+      "artist": "Taylor Swift",
+      "release_year": 2025,
+      "peak": 3,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 9.3: 28 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #5; Hot 100 debut in data 2025-10-18"
+    },
+    {
+      "rank": 47,
+      "title": "What You Saying",
+      "artist": "Lil Uzi Vert",
+      "release_year": 2025,
+      "peak": 12,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 9.3: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #12; Hot 100 debut in data 2026-01-10"
+    },
+    {
+      "rank": 48,
+      "title": "Spend Dat",
+      "artist": "Yung Miami",
+      "release_year": 2026,
+      "peak": 17,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 9.2: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #17; Hot 100 debut in data 2026-06-06"
+    },
+    {
+      "rank": 49,
+      "title": "What You Need",
+      "artist": "Tems",
+      "release_year": 2026,
+      "peak": 29,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 8.8: 29 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #29; Hot 100 debut in data 2026-02-14"
+    },
+    {
+      "rank": 50,
+      "title": "Pop Dat Thang",
+      "artist": "DaBaby",
+      "release_year": 2026,
+      "peak": 26,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 8.8: 26 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #26; Hot 100 debut in data 2026-02-07"
+    },
+    {
+      "rank": 51,
+      "title": "Cinderella",
+      "artist": "Mac Miller Featuring Ty Dolla $ign",
+      "release_year": 2026,
+      "peak": 25,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 8.8: 22 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #25; Hot 100 debut in data 2026-05-23"
+    },
+    {
+      "rank": 52,
+      "title": "Body",
+      "artist": "Don Toliver",
+      "release_year": 2026,
+      "peak": 14,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 8.4: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #14; Hot 100 debut in data 2026-02-14"
+    },
+    {
+      "rank": 53,
+      "title": "Don't We",
+      "artist": "Morgan Wallen",
+      "release_year": 2025,
+      "peak": 16,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 8.3: 22 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #16; Hot 100 debut in data 2025-05-31"
+    },
+    {
+      "rank": 54,
+      "title": "20 Cigarettes",
+      "artist": "Morgan Wallen",
+      "release_year": 2025,
+      "peak": 15,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 8.3: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #15; Hot 100 debut in data 2025-05-31"
+    },
+    {
+      "rank": 55,
+      "title": "Change My Mind",
+      "artist": "Riley Green",
+      "release_year": 2026,
+      "peak": 24,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 8.1: 23 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #24; Hot 100 debut in data 2026-02-07"
+    },
+    {
+      "rank": 56,
+      "title": "Lush Life",
+      "artist": "Zara Larsson",
+      "release_year": 2026,
+      "peak": 35,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 8.1: 26 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #35; Hot 100 debut in data 2026-01-17"
+    },
+    {
+      "rank": 57,
+      "title": "Swim",
+      "artist": "BTS",
+      "release_year": 2026,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "evidence": "Proxy score 8.0: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 1 wk(s) at #1 in window; Hot 100 debut in data 2026-04-04"
+    },
+    {
+      "rank": 58,
+      "title": "Fever Dream",
+      "artist": "Alex Warren",
+      "release_year": 2026,
+      "peak": 21,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 7.7: 22 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #21; Hot 100 debut in data 2026-03-14"
+    },
+    {
+      "rank": 59,
+      "title": "Orbiter",
+      "artist": "Noah Kahan",
+      "release_year": 2026,
+      "peak": 33,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 7.4: 24 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #33; Hot 100 debut in data 2026-05-09"
+    },
+    {
+      "rank": 60,
+      "title": "DTMF",
+      "artist": "Bad Bunny",
+      "release_year": 2025,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "evidence": "Proxy score 7.3: 10 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 1 wk(s) at #1 in window; Hot 100 debut in data 2025-01-18; Luminate H1-2026 US #5 on-demand audio (284.5M streams)"
+    },
+    {
+      "rank": 61,
+      "title": "End of Beginning",
+      "artist": "Djo",
+      "release_year": 2025,
+      "peak": 6,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 7.0: 10 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #6; Hot 100 debut in data 2026-01-10"
+    },
+    {
+      "rank": 62,
+      "title": "Dead Fresh",
+      "artist": "Lil Baby",
+      "release_year": 2026,
+      "peak": 18,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.9: 12 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #18; Hot 100 debut in data 2026-08-01"
+    },
+    {
+      "rank": 63,
+      "title": "McArthur",
+      "artist": "HARDY, Eric Church, Morgan Wallen & Tim McGraw",
+      "release_year": 2026,
+      "peak": 31,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.9: 34 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #31; Hot 100 debut in data 2026-02-14"
+    },
+    {
+      "rank": 64,
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "release_year": 1994,
+      "peak": 1,
+      "weeks_at_1": null,
+      "evidence": "Proxy score 6.8: 8 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 4 wk(s) at #1 in window; Hot 100 debut in data 2024-11-30; HOLIDAY catalog title (Billboard Year-End does include these) - likely exclude from mashup pool"
+    },
+    {
+      "rank": 65,
+      "title": "Amen",
+      "artist": "Shaboozey & Jelly Roll",
+      "release_year": 2025,
+      "peak": 27,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.8: 24 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #27; Hot 100 debut in data 2025-05-10"
+    },
+    {
+      "rank": 66,
+      "title": "Better Me for You (Brown Eyes)",
+      "artist": "Max McNown",
+      "release_year": 2025,
+      "peak": 26,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.7: 22 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #26; Hot 100 debut in data 2025-06-14"
+    },
+    {
+      "rank": 67,
+      "title": "Self Aware",
+      "artist": "Temper City",
+      "release_year": 2026,
+      "peak": 35,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.7: 26 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #35; Hot 100 debut in data 2026-04-18"
+    },
+    {
+      "rank": 68,
+      "title": "Dai Dai (FIFA World Cup Official Song 2026)",
+      "artist": "Shakira X Burna Boy",
+      "release_year": 2026,
+      "peak": 17,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.6: 17 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #17; Hot 100 debut in data 2026-06-27"
+    },
+    {
+      "rank": 69,
+      "title": "Days Like These",
+      "artist": "Luke Combs",
+      "release_year": 2025,
+      "peak": 31,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.5: 26 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #31; Hot 100 debut in data 2025-10-25"
+    },
+    {
+      "rank": 70,
+      "title": "Gabriela",
+      "artist": "KATSEYE",
+      "release_year": 2025,
+      "peak": 21,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.5: 16 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #21; Hot 100 debut in data 2025-07-05"
+    },
+    {
+      "rank": 71,
+      "title": "Last Christmas",
+      "artist": "Wham!",
+      "release_year": 1984,
+      "peak": 2,
+      "weeks_at_1": null,
+      "evidence": "Proxy score 6.4: 8 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2024-11-23; HOLIDAY catalog title (Billboard Year-End does include these) - likely exclude from mashup pool"
+    },
+    {
+      "rank": 72,
+      "title": "Rethink Some Things",
+      "artist": "Luke Combs",
+      "release_year": 2026,
+      "peak": 29,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.3: 28 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #33; Hot 100 debut in data 2026-04-04"
+    },
+    {
+      "rank": 73,
+      "title": "wgft",
+      "artist": "Gunna Featuring Burna Boy",
+      "release_year": 2025,
+      "peak": 16,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.3: 17 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #16; Hot 100 debut in data 2025-08-23"
+    },
+    {
+      "rank": 74,
+      "title": "Beautiful Things",
+      "artist": "Megan Moroney",
+      "release_year": 2025,
+      "peak": 32,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.3: 31 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #32; Hot 100 debut in data 2025-11-08"
+    },
+    {
+      "rank": 75,
+      "title": "Raindance",
+      "artist": "Dave & Tems",
+      "release_year": 2026,
+      "peak": 42,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.2: 30 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #42; Hot 100 debut in data 2026-02-07"
+    },
+    {
+      "rank": 76,
+      "title": "Hell at Night",
+      "artist": "BigXthaPlug Featuring Ella Langley",
+      "release_year": 2025,
+      "peak": 26,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.2: 19 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #26; Hot 100 debut in data 2025-08-23"
+    },
+    {
+      "rank": 77,
+      "title": "Hit the Wall",
+      "artist": "Gracie Abrams",
+      "release_year": 2026,
+      "peak": 26,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.1: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #26; Hot 100 debut in data 2026-05-30"
+    },
+    {
+      "rank": 78,
+      "title": "A Couple Minutes",
+      "artist": "Olivia Dean",
+      "release_year": 2025,
+      "peak": 26,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.1: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #26; Hot 100 debut in data 2025-11-08"
+    },
+    {
+      "rank": 79,
+      "title": "Let 'Em Know",
+      "artist": "T.I.",
+      "release_year": 2026,
+      "peak": 33,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.1: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #33; Hot 100 debut in data 2026-02-07"
+    },
+    {
+      "rank": 80,
+      "title": "Doors",
+      "artist": "Noah Kahan",
+      "release_year": 2026,
+      "peak": 9,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.1: 21 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #9; Hot 100 debut in data 2026-05-09"
+    },
+    {
+      "rank": 81,
+      "title": "Aperture",
+      "artist": "Harry Styles",
+      "release_year": 2026,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "evidence": "Proxy score 6.0: 12 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #1, 1 wk(s) at #1 in window; Hot 100 debut in data 2026-02-07"
+    },
+    {
+      "rank": 82,
+      "title": "When Did You Get Hot?",
+      "artist": "Sabrina Carpenter",
+      "release_year": 2025,
+      "peak": 17,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 6.0: 27 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #41; Hot 100 debut in data 2025-09-13"
+    },
+    {
+      "rank": 83,
+      "title": "Rockin' Around the Christmas Tree",
+      "artist": "Brenda Lee",
+      "release_year": 1958,
+      "peak": 2,
+      "weeks_at_1": null,
+      "evidence": "Proxy score 5.9: 7 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2024-11-30; HOLIDAY catalog title (Billboard Year-End does include these) - likely exclude from mashup pool"
+    },
+    {
+      "rank": 84,
+      "title": "Jingle Bell Rock",
+      "artist": "Bobby Helms",
+      "release_year": 1957,
+      "peak": 2,
+      "weeks_at_1": null,
+      "evidence": "Proxy score 5.8: 7 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2024-12-07; HOLIDAY catalog title (Billboard Year-End does include these) - likely exclude from mashup pool"
+    },
+    {
+      "rank": 85,
+      "title": "I Ain't Coming Back",
+      "artist": "Morgan Wallen Featuring Post Malone",
+      "release_year": 2025,
+      "peak": 8,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.8: 26 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #30; Hot 100 debut in data 2025-05-03"
+    },
+    {
+      "rank": 86,
+      "title": "Ran to Atlanta",
+      "artist": "Drake Featuring Future & Molly Santana",
+      "release_year": 2026,
+      "peak": 2,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.7: 16 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #2; Hot 100 debut in data 2026-05-30"
+    },
+    {
+      "rank": 87,
+      "title": "BbY WOW",
+      "artist": "Karol G With Judeline & rusowsky",
+      "release_year": 2026,
+      "peak": 6,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.7: 9 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #6; Hot 100 debut in data 2026-08-22"
+    },
+    {
+      "rank": 88,
+      "title": "Dandelion",
+      "artist": "Ella Langley",
+      "release_year": 2026,
+      "peak": 27,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.6: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #27; Hot 100 debut in data 2026-02-14"
+    },
+    {
+      "rank": 89,
+      "title": "Tears",
+      "artist": "Sabrina Carpenter",
+      "release_year": 2025,
+      "peak": 3,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.6: 14 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #17; Hot 100 debut in data 2025-09-13"
+    },
+    {
+      "rank": 90,
+      "title": "Mr. Know It All",
+      "artist": "Teddy Swims",
+      "release_year": 2026,
+      "peak": 22,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.5: 25 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #32; Hot 100 debut in data 2026-04-25"
+    },
+    {
+      "rank": 91,
+      "title": "FDO",
+      "artist": "Pooh Shiesty",
+      "release_year": 2025,
+      "peak": 12,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.4: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #12; Hot 100 debut in data 2025-12-27"
+    },
+    {
+      "rank": 92,
+      "title": "Brunette",
+      "artist": "Tucker Wetmore",
+      "release_year": 2025,
+      "peak": 36,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.4: 22 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #36; Hot 100 debut in data 2026-01-10"
+    },
+    {
+      "rank": 93,
+      "title": "Motion Party",
+      "artist": "BossMan Dlow",
+      "release_year": 2026,
+      "peak": 37,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.4: 20 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #37; Hot 100 debut in data 2026-03-28"
+    },
+    {
+      "rank": 94,
+      "title": "Soda Pop",
+      "artist": "Saja Boys: Andrew Choi, Neckwav, Danny Chung, Kevin Woo & samUIL Lee",
+      "release_year": 2025,
+      "peak": 3,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.4: 10 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #12; Hot 100 debut in data 2025-07-12"
+    },
+    {
+      "rank": 95,
+      "title": "Loser",
+      "artist": "Tame Impala",
+      "release_year": 2025,
+      "peak": 18,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.4: 11 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #18; Hot 100 debut in data 2025-11-01"
+    },
+    {
+      "rank": 96,
+      "title": "Rein Me In",
+      "artist": "Sam Fender & Olivia Dean",
+      "release_year": 2026,
+      "peak": 45,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.4: 29 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #45; Hot 100 debut in data 2026-03-28"
+    },
+    {
+      "rank": 97,
+      "title": "Animal",
+      "artist": "KATSEYE",
+      "release_year": 2026,
+      "peak": 24,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.3: 11 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #24; Hot 100 debut in data 2026-08-08"
+    },
+    {
+      "rank": 98,
+      "title": "Santa Tell Me",
+      "artist": "Ariana Grande",
+      "release_year": 2014,
+      "peak": 5,
+      "weeks_at_1": null,
+      "evidence": "Proxy score 5.3: 7 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #5; Hot 100 debut in data 2024-12-07; HOLIDAY catalog title (Billboard Year-End does include these) - likely exclude from mashup pool"
+    },
+    {
+      "rank": 99,
+      "title": "Manchild",
+      "artist": "Sabrina Carpenter",
+      "release_year": 2025,
+      "peak": 1,
+      "weeks_at_1": 1,
+      "evidence": "Proxy score 5.2: 9 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #16; Hot 100 debut in data 2025-06-21"
+    },
+    {
+      "rank": 100,
+      "title": "How It's Done",
+      "artist": "HUNTR/X: EJAE, Audrey Nuna & REI AMI",
+      "release_year": 2025,
+      "peak": 8,
+      "weeks_at_1": 0,
+      "evidence": "Proxy score 5.2: 17 of 52 chart weeks (Oct 25 2025-Oct 17 2026) on Hot 100, best position in window #23; Hot 100 debut in data 2025-07-12"
+    }
+  ]
+}

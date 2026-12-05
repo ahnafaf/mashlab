@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mashup Studio</title>
+<style>
+:root{
+  --bg:#0b0c10; --panel:#13151b; --panel2:#1a1d25; --line:#262a35; --text:#e8eaf0; --dim:#8b91a1; --faint:#5a6070;
+  --accent:#ffb454; --ok:#5fe0a0; --warn:#ffcc66; --bad:#ff6b6b; --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.4 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:14px;margin:0 4px 0 0;font-weight:650;white-space:nowrap}
+.badge{font:11px var(--mono);padding:2px 7px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--accent)}
+button,select,input{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+button{cursor:pointer}
+button:hover{border-color:var(--faint)}
+button.on{background:var(--accent);color:#111;border-color:var(--accent)}
+button.primary{background:var(--accent);color:#111;border:0;font-weight:600}
+#play{width:32px;height:32px;border-radius:50%;padding:0;background:var(--accent);color:#111;border:0;font-size:13px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;padding:4px 8px;color:var(--dim)}
+.seg button.on{background:var(--accent);color:#111}
+.time{font:12px var(--mono);color:var(--dim);min-width:118px}
+.sp{flex:1}
+label.small{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px}
+input[type=range]{padding:0;width:72px;accent-color:var(--accent)}
+#status{font:11px var(--mono);color:var(--dim);max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100% - 54px)}
+#tl{position:relative;overflow-y:auto;overflow-x:hidden;border-right:1px solid var(--line);padding-bottom:32px}
+#cv{display:block;width:100%;cursor:default;touch-action:none}
+#hint{position:fixed;left:0;right:360px;bottom:0;padding:6px 14px;font-size:11px;color:var(--faint);border-top:1px solid var(--line);background:var(--bg);z-index:3}
+#hint b{color:var(--dim);font-weight:500}
+aside{display:flex;flex-direction:column;background:var(--panel);overflow:hidden}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;background:transparent;padding:8px 6px;font-size:12px;color:var(--dim);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--text);border-bottom-color:var(--accent);background:var(--panel2)}
+.pane{flex:1;overflow:auto;padding:12px 14px 40px;display:none}
+.pane.on{display:block}
+aside h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:14px 0 6px;font-weight:600}
+aside h2:first-child{margin-top:0}
+.row{display:flex;gap:6px;align-items:center;margin:5px 0;flex-wrap:wrap}
+.row > span.k{width:64px;color:var(--dim);font-size:12px}
+.row input[type=number]{width:92px;font-family:var(--mono);font-size:12px}
+.row button{padding:3px 7px;font-size:12px}
+.chip{font:11px var(--mono);padding:3px 7px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;display:inline-block}
+.chip.on{background:var(--accent);color:#111;border-color:var(--accent)}
+select{width:100%}
+.fit{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-top:4px}
+.fit i{display:block;height:100%}
+.words{font-size:12px;color:var(--text);background:var(--panel2);border-radius:7px;padding:7px 9px;min-height:28px}
+.words .lbl{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:2px}
+.sugg,.hit,.songcard{padding:7px 8px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);margin-bottom:6px}
+.sugg{display:flex;justify-content:space-between;gap:8px;cursor:pointer;border-color:transparent}
+.sugg:hover{border-color:var(--line)}
+.hit .meta,.songcard .meta{font:11px var(--mono);color:var(--dim);display:flex;justify-content:space-between;margin-bottom:3px}
+.hit .ctx{font-size:12px;margin-bottom:5px}
+.hit .acts,.songcard .acts{display:flex;gap:5px;flex-wrap:wrap}
+.hit button,.songcard button{font-size:11px;padding:3px 7px}
+.themes{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+.empty{color:var(--faint);font-size:12px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.btns button{font-size:12px}
+.danger{color:var(--bad)}
+#overlay{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9}
+#overlay .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;max-width:620px;font-size:13px}
+#overlay table{border-collapse:collapse}
+#overlay td{padding:3px 12px 3px 0;vertical-align:top}
+#overlay td:first-child{font:12px var(--mono);color:var(--accent);white-space:nowrap}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:10;color:var(--dim);font:13px var(--mono)}
+#acestepBar{display:none;align-items:center;gap:7px;padding:6px 14px;background:linear-gradient(90deg,#1a102b,#141622 65%,#1a102b);border-bottom:1px solid #4c2d80;flex-wrap:wrap}
+#acestepBar.on{display:flex}
+.ace-tag{font:600 11px var(--mono);color:#d8b4fe;letter-spacing:.04em;white-space:nowrap}
+.ace-seg{display:flex;border:1px solid #5b3596;border-radius:7px;overflow:hidden}
+.ace-seg button{border:0;border-radius:0;background:transparent;padding:3px 9px;font-size:11px;color:#c4b5fd}
+.ace-seg button.on{background:#a855f7;color:#0b0c10;font-weight:650}
+.seam-pill{font:11px var(--mono);padding:3px 8px;border-radius:99px;background:#25173d;border:1px solid #6b3fb3;color:#e9d5ff;cursor:pointer;white-space:nowrap}
+.seam-pill:hover{background:#7e22ce;border-color:#c084fc;color:#fff}
+body.has-ace main{height:calc(100% - 92px)}
+</style>
+</head>
+<body>
+<div id="loading">loading studio session…</div>
+<header>
+  <h1>Mashup Studio</h1>
+  <span class="badge" id="projBadge">2009</span>
+  <button id="play" title="Play / pause (space)">▶</button>
+  <span class="time" id="clock">0:00.00</span>
+  <label class="small" title="Master BPM">BPM <input type="number" id="mBpm" step="0.5" min="60" max="200" style="width:62px;font-family:var(--mono)"></label>
+  <select id="mKey" style="width:105px" title="Master Key"></select>
+  <div class="seg" id="monitor" title="What you hear. Hold A to flip to the original.">
+    <button data-m="orig">Original</button><button data-m="reb" class="on">Mix</button><button data-m="split">Split L/R</button><button data-m="both">Both</button>
+  </div>
+  <div class="seg" id="focus" title="Which layers play">
+    <button data-f="all" class="on">All</button><button data-f="vocals">Vocals</button><button data-f="inst">Beds</button>
+  </div>
+  <label class="small" id="volOWrap">orig <input type="range" id="volO" min="0" max="1.5" step="0.01" value="1"></label>
+  <label class="small">mix <input type="range" id="volR" min="0" max="1.5" step="0.01" value="1"></label>
+  <button id="snap" class="on" title="Snap to half-beat grid (G). Hold ⌘ to bypass.">Snap</button>
+  <button id="loop" title="Loop (L). Shift-drag on ruler to set loop.">Loop</button>
+  <button id="follow" class="on" title="Scroll with playhead">Follow</button>
+  <button id="zout" title="Zoom out">−</button><button id="zin" title="Zoom in">+</button>
+  <span class="sp"></span>
+  <span id="status"></span>
+  <button id="help">?</button>
+  <button id="reset">Reset</button>
+  <button id="save" title="⌘S">Save</button>
+  <button id="export" class="primary" title="Render mastered stereo WAV + stems">Export Master</button>
+</header>
+<div id="acestepBar">
+  <span class="ace-tag">⚡ ACE-STEP 1.5 L40S GPU</span>
+  <div class="ace-seg" id="aceMode" title="Live A/B switch between ACE-Step 1.5 GPU-glued masters and raw DAW clips">
+    <button data-am="seams" class="on">⚡ GPU Seams Master</button>
+    <button data-am="hybrid">⚡ GPU Hybrid</button>
+    <button data-am="raw">🎛️ Raw Clips</button>
+  </div>
+  <span style="font-size:11px;color:#a78bfa;margin-left:4px">Jump &amp; audition GPU transitions:</span>
+  <div id="seamPills" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+</div>
+<main>
+  <div id="tl">
+    <canvas id="cv"></canvas>
+    <div id="hint"><b>drag</b> move · <b>edge</b> trim · <b>⌥ drag</b> slip · <b>dbl-click lane</b> new clip · <b>hold A</b> original · <b>← →</b> nudge · <b>[ ]</b> pitch · <b>⌘Z</b> undo · <b>?</b> keys</div>
+  </div>
+  <aside>
+    <div class="tabs">
+      <button class="on" data-tab="insp">Inspector</button>
+      <button data-tab="lyr">Lyric Search</button>
+      <button data-tab="pool">Song Pool</button>
+    </div>
+    <div class="pane on" id="pane-insp"></div>
+    <div class="pane" id="pane-lyr">
+      <div class="row">
+        <input type="text" id="lyrQ" placeholder="Search any word or phrase across all songs…" style="flex:1">
+        <button id="lyrGo" class="primary">Find</button>
+      </div>
+      <h2>Shared Themes (click to search)</h2>
+      <div class="themes" id="themeChips"></div>
+      <div id="lyrResults"><div class="empty">Search a word or phrase to audition and drop it onto the timeline auto-locked to Master Key &amp; BPM.</div></div>
+    </div>
+    <div class="pane" id="pane-pool">
+      <div class="row">
+        <input type="text" id="poolFilter" placeholder="Filter songs by title, artist, or key…" style="flex:1">
+      </div>
+      <div id="poolList"></div>
+    </div>
+  </aside>
+</main>
+<div id="overlay"><div class="box">
+  <table>
+    <tr><td>space</td><td>play / pause from playhead</td></tr>
+    <tr><td>hold A</td><td>hear original mashup while held (study mode)</td></tr>
+    <tr><td>click ruler</td><td>seek · shift-drag on ruler: set loop region</td></tr>
+    <tr><td>drag clip</td><td>move in time (snaps to ½-beat; hold ⌘ for free)</td></tr>
+    <tr><td>drag edge</td><td>trim clip (left edge keeps source audio anchored)</td></tr>
+    <tr><td>⌥ + drag</td><td>slip source audio inside clip</td></tr>
+    <tr><td>double-click lane</td><td>insert 2-beat clip</td></tr>
+    <tr><td>← / →</td><td>nudge ½ beat (shift: 1 bar) · ⌥ ← / →: slip source</td></tr>
+    <tr><td>[ / ]</td><td>transpose −1 / +1 semitone</td></tr>
+    <tr><td>R / S</td><td>re-match same song / suggest songs (indexed, &lt;500ms)</td></tr>
+    <tr><td>M · D · ⌫</td><td>mute · duplicate · delete</td></tr>
+    <tr><td>⌘Z · ⌘⇧Z · ⌘S</td><td>undo · redo · save</td></tr>
+  </table>
+</div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = t => { t = Math.max(0, t); return `${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`; };
+const hue = i => (i * 137.508) % 360;
+const songByTrack = {};
+const songColor = (t, a=1) => { const s = songByTrack[t]; return s ? `hsla(${hue(s.idx)},70%,62%,${a})` : `rgba(140,140,150,${a})`; };
+const LW = 148;
+
+let S, view = {t0: 0, pps: 70}, sel = null, undoStack = [], redoStack = [], nextId = 1;
+let LANES = [], TOTAL_H = 400;
+
+function isVocalLayer(layer){ return layer === 'vocals'; }
+function rebuildLanes(){
+  const maxV = Math.max(1, ...S.cues.filter(c => isVocalLayer(c.layer)).map(c => c.lane || 0));
+  const maxI = Math.max(1, ...S.cues.filter(c => !isVocalLayer(c.layer)).map(c => c.lane || 0));
+  LANES = [{key:'ruler', h:28}];
+  if (S.has_acestep) LANES.push({key:'acestep', h:54, label:'⚡ ACE-Step GPU', wave:'acestepSeams'});
+  if (S.lyrics && S.lyrics.length) LANES.push({key:'lyrics', h:28, label:'Lyric sheet'});
+  if (S.has_original) LANES.push({key:'ov', h:52, label:'Original vocals', wave:'origVocals'});
+  for (let i = 0; i <= maxV; i++) LANES.push({key:'v'+i, h:46, group:'vocals', lane:i, label:`Vocals ${String.fromCharCode(65+i)}`});
+  if (S.has_original) LANES.push({key:'oi', h:52, label:'Original beds', wave:'origInst'});
+  for (let i = 0; i <= maxI; i++) LANES.push({key:'i'+i, h:46, group:'inst', lane:i, label:`Beds ${String.fromCharCode(65+i)}`});
+  let y = 0; for (const L of LANES){ L.y = y; y += L.h; } TOTAL_H = y;
+  resize();
+}
+const laneAt = py => LANES.find(L => py >= L.y && py < L.y + L.h);
+const laneFor = (layer, lane) => {
+  const grp = isVocalLayer(layer) ? 'vocals' : 'inst';
+  return LANES.find(L => L.group === grp && L.lane === (lane || 0));
+};
+
+// ================================================================ audio
+const ctx = new AudioContext();
+const busO = ctx.createGain(), busR = ctx.createGain(), busAce = ctx.createGain(), panO = ctx.createStereoPanner(), panR = ctx.createStereoPanner();
+busO.connect(panO).connect(ctx.destination); busR.connect(panR).connect(ctx.destination); busAce.connect(ctx.destination);
+const BUF = {}, PEAKS = {};
+const clip = new Map();
+let monitor = 'reb', focus = 'all', holdA = false, aceMode = 'raw';
+let play = {on:false, ctxT0:0, songT0:0, nodes:[]}, cursor = 0, loop = {on:false, a:0, b:0};
+
+function computePeaks(buf, bps=200){
+  const ch = buf.numberOfChannels, n = buf.length, step = Math.max(1, Math.floor(buf.sampleRate / bps));
+  const bins = Math.ceil(n / step), out = new Float32Array(bins * 2);
+  const d0 = buf.getChannelData(0), d1 = ch > 1 ? buf.getChannelData(1) : null;
+  for (let b = 0; b < bins; b++){
+    let mn = 1, mx = -1; const e = Math.min(n, (b+1)*step);
+    for (let i = b*step; i < e; i += 4){ const v = d1 ? (d0[i]+d1[i])*0.5 : d0[i]; if (v<mn) mn=v; if (v>mx) mx=v; }
+    out[2*b] = mn; out[2*b+1] = mx;
+  }
+  return {data: out, bps: buf.sampleRate / step};
+}
+async function loadBuf(name, url){
+  const r = await fetch(url); if (!r.ok) return;
+  BUF[name] = await ctx.decodeAudioData(await r.arrayBuffer()); PEAKS[name] = computePeaks(BUF[name]);
+}
+function applyMonitor(){
+  const m = (holdA && S.has_original) ? 'orig' : (S.has_original ? monitor : 'reb');
+  const vo = +$('#volO').value, vr = +$('#volR').value;
+  const useAce = S.has_acestep && (aceMode === 'seams' || aceMode === 'hybrid') && focus !== 'vocals';
+  busO.gain.setTargetAtTime((m==='orig'||m==='split'||m==='both') ? vo : 0, ctx.currentTime, 0.01);
+  busR.gain.setTargetAtTime((!useAce && (m==='reb'||m==='split'||m==='both')) ? vr : 0, ctx.currentTime, 0.01);
+  busAce.gain.setTargetAtTime(useAce ? vr : 0, ctx.currentTime, 0.01);
+  panO.pan.value = m==='split' ? -1 : 0; panR.pan.value = m==='split' ? 1 : 0;
+}
+const now = () => play.on ? play.songT0 + (ctx.currentTime - play.ctxT0) : cursor;
+function stopNodes(){ for (const n of play.nodes){ try{ n.stop(); }catch(e){} } play.nodes = []; }
+function startPlayback(t){
+  if (ctx.state === 'suspended') ctx.resume();
+  stopNodes(); applyMonitor();
+  const t0 = ctx.currentTime + 0.04;
+  if (S.has_acestep){
+    const aceBufName = focus === 'inst' ? 'acestepInst' : (aceMode === 'hybrid' ? 'acestepHybrid' : 'acestepSeams');
+    if (BUF[aceBufName]){
+      const a = ctx.createBufferSource(); a.buffer = BUF[aceBufName]; a.connect(busAce); a.start(t0, Math.max(0, t)); play.nodes.push(a);
+    }
+  }
+  if (S.has_original){
+    const origName = focus === 'vocals' ? 'origVocals' : focus === 'inst' ? 'origInst' : 'orig';
+    if (BUF[origName]){
+      const o = ctx.createBufferSource(); o.buffer = BUF[origName]; o.connect(busO); o.start(t0, Math.max(0, t)); play.nodes.push(o);
+    }
+  }
+  for (const c of S.cues){
+    if (c.muted || c.end <= t) continue;
+    if (focus === 'vocals' && !isVocalLayer(c.layer)) continue;
+    if (focus === 'inst' && isVocalLayer(c.layer)) continue;
+    const st = clip.get(c.id); if (!st || !st.buffer) continue;
+    const g = ctx.createGain(); g.gain.value = (st.gain || 1) * Math.pow(10, (c.gain_db||0)/20);
+    const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, c.pan || 0));
+    const s = ctx.createBufferSource(); s.buffer = st.buffer; s.connect(g).connect(p).connect(busR);
+    const off = Math.max(0, t - c.start);
+    // Allow echo tails extending past c.end to ring out naturally!
+    const playDur = Math.max(0.001, st.buffer.duration - off);
+    s.start(t0 + Math.max(0, c.start - t), off, playDur);
+    play.nodes.push(s);
+  }
+  play = {...play, on:true, ctxT0:t0, songT0:t};
+  $('#play').textContent = '❚❚';
+}
+function pausePlayback(){ cursor = now(); stopNodes(); play.on = false; $('#play').textContent = '▶'; }
+let restartTimer = null;
+function restartSoon(){ if (!play.on) return; clearTimeout(restartTimer); restartTimer = setTimeout(() => play.on && startPlayback(now()), 80); }
+
+// ================================================================ render queue
+const renderTimers = new Map(); let inflight = 0; const queue = [];
+const renderKey = c => [c.track, c.layer, c.src.toFixed(3), (c.end-c.start).toFixed(4), c.ratio.toFixed(4), c.semis.toFixed(2), c.start.toFixed(3), c.formant!==false?1:0, +(c.fade_in||0), +(c.fade_out||0), +(c.echo||0), c.hp_hz||0, c.lp_hz||0].join('|');
+function scheduleRender(c, delay=120, userInitiated=true){
+  clearTimeout(renderTimers.get(c.id));
+  renderTimers.set(c.id, setTimeout(() => { queue.push({id: c.id, userInitiated}); pump(); }, delay));
+  const st = clip.get(c.id) || {}; st.pending = true; clip.set(c.id, st); dirty = true;
+}
+async function pump(){
+  while (inflight < 4 && queue.length){
+    const item = queue.shift(); const c = S.cues.find(x => x.id === item.id); if (!c) continue;
+    const key = renderKey(c), st = clip.get(c.id) || {};
+    if (st.key === key && st.buffer){ st.pending = false; continue; }
+    inflight++;
+    fetch('/api/render', {method:'POST', body: JSON.stringify({track:c.track, layer:c.layer, src:c.src, start:c.start, end:c.end, ratio:c.ratio, semis:c.semis, formant: c.formant !== false, fade_in: c.fade_in || 0.015, fade_out: c.fade_out || 0.025, hp_hz: c.hp_hz || null, lp_hz: c.lp_hz || null, echo: c.echo || 0})})
+      .then(async r => {
+        if (!r.ok) throw new Error((await r.json()).error);
+        const gain = +r.headers.get('X-Gain'), fit = +r.headers.get('X-Fit');
+        const buf = await ctx.decodeAudioData(await r.arrayBuffer());
+        const cur = S.cues.find(x => x.id === item.id);
+        if (cur && renderKey(cur) === key){
+          clip.set(item.id, {key, buffer:buf, peaks:computePeaks(buf, 400), gain, fit, pending:false});
+          cur.auto_gain = gain; if (fit >= 0) cur.fit = fit;
+          if (sel === item.id) inspector();
+          // Only restart playback if user edited the clip or clip is near playhead (prevents bulk-load audio glitches)
+          if (item.userInitiated || (play.on && cur.end > now() && cur.start < now() + 8)) restartSoon();
+        }
+      })
+      .catch(e => toast('render failed: ' + e.message))
+      .finally(() => { inflight--; dirty = true; pump(); });
+  }
+}
+
+// ================================================================ editing helpers
+let grid = [];
+function buildGrid(){
+  const b = S.beats, g = [];
+  for (let i = 0; i < b.length; i++){ g.push(b[i]); if (i+1 < b.length) g.push((b[i]+b[i+1])/2); }
+  grid = g;
+}
+let snapOn = true, metaHeld = false;
+function snap(t){
+  if (!snapOn || metaHeld || !grid.length) return t;
+  let lo = 0, hi = grid.length - 1;
+  while (hi - lo > 1){ const m = (lo+hi) >> 1; if (grid[m] <= t) lo = m; else hi = m; }
+  return Math.abs(grid[lo]-t) < Math.abs(grid[hi]-t) ? grid[lo] : grid[hi];
+}
+const beatLen = () => 60 / S.bpm;
+function snapshot(){ undoStack.push(JSON.stringify(S.cues)); if (undoStack.length > 200) undoStack.shift(); redoStack = []; }
+function undo(){ if (!undoStack.length) return; redoStack.push(JSON.stringify(S.cues)); S.cues = JSON.parse(undoStack.pop()); afterBulk(); }
+function redo(){ if (!redoStack.length) return; undoStack.push(JSON.stringify(S.cues)); S.cues = JSON.parse(redoStack.pop()); afterBulk(); }
+function afterBulk(){ assignLanes(); rebuildLanes(); for (const c of S.cues) scheduleRender(c, 0, true); if (!S.cues.find(c => c.id === sel)) sel = null; inspector(); dirty = true; restartSoon(); }
+function assignLanes(){
+  for (const grp of ['vocals','inst']){
+    const ends = [];
+    const list = S.cues.filter(c => (isVocalLayer(c.layer) ? 'vocals' : 'inst') === grp).sort((a,b) => a.start - b.start);
+    for (const c of list){
+      if (typeof c.lane === 'number' && c.lane >= 0){
+        while (ends.length <= c.lane) ends.push(-1);
+        ends[c.lane] = Math.max(ends[c.lane], c.end); continue;
+      }
+      let placed = -1;
+      for (let i = 0; i < ends.length; i++) if (c.start >= ends[i] - 1e-3){ placed = i; break; }
+      if (placed === -1){ placed = ends.length; ends.push(-1); }
+      c.lane = placed; ends[placed] = Math.max(ends[placed], c.end);
+    }
+  }
+}
+function edited(c){ c.origin = c.origin === 'user' ? 'user' : ((c.origin||'user') + ' · edited').replace(/( · edited)+/, ' · edited'); }
+
+// ================================================================ drawing
+const cv = $('#cv'); let dirty = true, W = 0;
+function resize(){
+  const dpr = devicePixelRatio || 1; W = cv.clientWidth || 900;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(TOTAL_H * dpr); cv.style.height = TOTAL_H + 'px';
+  cv.getContext('2d').setTransform(dpr,0,0,dpr,0,0); dirty = true;
+}
+const tx = t => LW + (t - view.t0) * view.pps;
+const xt = x => view.t0 + (x - LW) / view.pps;
+function drawWave(g, pk, t0, x0, x1, yMid, half, color){
+  if (!pk) return;
+  g.fillStyle = color;
+  for (let x = Math.max(LW, Math.floor(x0)); x < Math.min(W, x1); x++){
+    const ta = xt(x) - t0, tb = xt(x+1) - t0;
+    let a = Math.floor(ta * pk.bps), b = Math.max(a+1, Math.floor(tb * pk.bps));
+    if (b <= 0 || 2*a >= pk.data.length) continue;
+    a = Math.max(0, a); b = Math.min(pk.data.length/2, b);
+    let mn = 1, mx = -1; for (let i = a; i < b; i++){ if (pk.data[2*i] < mn) mn = pk.data[2*i]; if (pk.data[2*i+1] > mx) mx = pk.data[2*i+1]; }
+    if (mx < mn) continue;
+    g.fillRect(x, yMid - mx*half, 1, Math.max(1, (mx-mn)*half));
+  }
+}
+function draw(){
+  const g = cv.getContext('2d'); g.clearRect(0,0,W,TOTAL_H);
+  const tEnd = xt(W);
+  for (const L of LANES){
+    if (L.key === 'ruler') continue;
+    g.fillStyle = L.group ? '#101218' : '#0d0e13'; g.fillRect(LW, L.y, W-LW, L.h);
+    g.fillStyle = css('--line'); g.fillRect(0, L.y + L.h - 1, W, 1);
+  }
+  const bl = beatLen(), showHalf = view.pps * bl > 28;
+  for (let i = 0; i < S.beats.length; i++){
+    const b = S.beats[i]; if (b < view.t0 - 1 || b > tEnd) continue;
+    const x = tx(b), isBar = S.downbeats.some(d => Math.abs(d-b) < 0.03);
+    g.fillStyle = isBar ? '#ffffff22' : '#ffffff0d'; g.fillRect(x, LANES[0].h, 1, TOTAL_H);
+    if (showHalf && i+1 < S.beats.length){ g.fillStyle = '#ffffff06'; g.fillRect(tx((b+S.beats[i+1])/2), LANES[0].h, 1, TOTAL_H); }
+  }
+  g.fillStyle = '#0d0e13'; g.fillRect(0,0,W,LANES[0].h);
+  g.font = '10px ' + css('--mono'); g.textBaseline = 'middle';
+  let bar = 0;
+  for (const d of S.downbeats){ bar++; if (d < view.t0 - 2 || d > tEnd) continue; const x = tx(d);
+    g.fillStyle = '#ffffff40'; g.fillRect(x, 14, 1, 14);
+    if (view.pps * bl * 4 > 40 || bar % 4 === 1){ g.fillStyle = css('--dim'); g.fillText(`${bar}`, x+3, 20); } }
+  const step = view.pps > 120 ? 1 : view.pps > 40 ? 5 : 15;
+  for (let t = Math.ceil(view.t0/step)*step; t < tEnd; t += step){ g.fillStyle = css('--faint'); g.fillText(fmt(t).replace(/\.\d+$/,''), tx(t)+3, 7); }
+  if (loop.b > loop.a){ g.fillStyle = loop.on ? '#ffb45440' : '#ffffff14'; g.fillRect(tx(loop.a), 0, tx(loop.b)-tx(loop.a), LANES[0].h); }
+  const LY = LANES.find(L => L.key === 'lyrics');
+  if (LY){
+    g.font = '11px -apple-system,system-ui,sans-serif';
+    for (const l of S.lyrics){
+      if (l.end < view.t0 || l.start > tEnd) continue;
+      const x0 = tx(l.start), x1 = tx(l.end), tr = S.songs.find(s => s.track.startsWith(l.song));
+      g.fillStyle = tr ? songColor(tr.track, .22) : '#ffffff10'; g.fillRect(x0, LY.y+3, Math.max(2, x1-x0-1), LY.h-7);
+      g.save(); g.beginPath(); g.rect(x0, LY.y, Math.max(2, x1-x0-2), LY.h); g.clip();
+      g.fillStyle = css('--text'); g.fillText(l.words, x0+3, LY.y + LY.h/2 - 1); g.restore();
+    }
+  }
+  for (const L of LANES.filter(L => L.wave)) drawWave(g, PEAKS[L.wave], 0, LW, W, L.y + L.h/2, L.h/2 - 3, L.key === 'acestep' ? '#c084fc' : '#7d8597');
+  if (S.acestep_seams && S.acestep_seams.seams){
+    const AL = LANES.find(L => L.key === 'acestep');
+    for (const sm of S.acestep_seams.seams){
+      if (sm.seam_end < view.t0 || sm.seam_start > tEnd) continue;
+      const sx0 = tx(sm.seam_start), sx1 = tx(sm.seam_end), sw = Math.max(4, sx1 - sx0);
+      // Translucent neon-violet column across ALL lanes showing exact ACE-Step GPU repaint region
+      g.fillStyle = sm.vocal_safe ? 'rgba(168, 85, 247, 0.16)' : 'rgba(168, 85, 247, 0.10)';
+      g.fillRect(sx0, LANES[0].h, sw, TOTAL_H - LANES[0].h);
+      g.strokeStyle = 'rgba(192, 132, 252, 0.65)';
+      g.lineWidth = 1;
+      g.setLineDash([4, 3]);
+      g.beginPath(); g.moveTo(sx0 + .5, LANES[0].h); g.lineTo(sx0 + .5, TOTAL_H); g.moveTo(sx1 - .5, LANES[0].h); g.lineTo(sx1 - .5, TOTAL_H); g.stroke();
+      g.setLineDash([]);
+      if (AL){
+        g.fillStyle = 'rgba(147, 51, 234, 0.55)';
+        g.fillRect(sx0, AL.y + 3, sw, AL.h - 7);
+        g.strokeStyle = '#e879f9'; g.lineWidth = 1.5;
+        g.strokeRect(sx0 + .5, AL.y + 3.5, sw - 1, AL.h - 8);
+        if (sw > 24){
+          g.save(); g.beginPath(); g.rect(sx0, AL.y + 3, sw - 2, AL.h - 7); g.clip();
+          g.fillStyle = '#fff'; g.font = '700 10px ' + css('--mono');
+          g.fillText(`⚡ ACE-STEP #${sm.index} ${sm.vocal_safe ? 'MIX+BED' : 'BED'}`, sx0 + 4, AL.y + 13);
+          g.fillStyle = '#f3e8ff'; g.font = '10px -apple-system,system-ui,sans-serif';
+          const shortF = sm.from_section.split('—')[0].trim(), shortT = sm.to_section.split('—')[0].trim();
+          g.fillText(`${shortF} → ${shortT}`, sx0 + 4, AL.y + 27);
+          g.fillStyle = '#d8b4fe'; g.font = '9.5px ' + css('--mono');
+          g.fillText(`${(sm.seam_end - sm.seam_start).toFixed(1)}s GPU repaint`, sx0 + 4, AL.y + 40);
+          g.restore();
+        }
+      }
+    }
+  }
+  for (const c of S.cues){
+    const L = laneFor(c.layer, c.lane); if (!L || c.end < view.t0 || c.start > tEnd) continue;
+    const x0 = tx(c.start), x1 = tx(c.end), w = Math.max(3, x1 - x0), y0 = L.y + 3, h = L.h - 7;
+    const st = clip.get(c.id) || {};
+    g.fillStyle = c.muted ? '#2a2d36' : songColor(c.track, .28); g.fillRect(x0, y0, w, h);
+    if (st.peaks && !c.muted){ g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip();
+      drawWave(g, st.peaks, c.start, x0, x1, y0 + h/2 + 4, h/2 - 6, songColor(c.track, .85)); g.restore(); }
+    if (S.has_original && typeof c.fit === 'number' && c.fit >= 0){ const f = Math.max(0, Math.min(1, c.fit));
+      g.fillStyle = f >= .45 ? css('--ok') : f >= .2 ? css('--warn') : css('--bad'); g.fillRect(x0, y0 + h - 3, w * f, 3); }
+    g.lineWidth = c.id === sel ? 2 : 1;
+    g.strokeStyle = c.id === sel ? '#fff' : songColor(c.track, .9);
+    if ((c.origin||'').includes('draft')) g.setLineDash([4,3]);
+    g.strokeRect(x0 + .5, y0 + .5, w - 1, h - 1); g.setLineDash([]);
+    if (w > 28){ g.save(); g.beginPath(); g.rect(x0, y0, w-2, h); g.clip();
+      g.fillStyle = '#fff'; g.font = '600 11px -apple-system,system-ui,sans-serif';
+      const s = songByTrack[c.track];
+      const lbl = (c.section ? `[${c.section}] ` : '') + (s ? s.title : c.track) + (c.layer !== 'vocals' && c.layer !== 'inst' ? ` (${c.layer})` : '');
+      g.fillText(lbl, x0 + 4, y0 + 9);
+      g.font = '10px ' + css('--mono'); g.fillStyle = '#ffffffb0';
+      g.fillText(`${c.semis>0?'+':''}${(+c.semis).toFixed(c.semis%1?1:0)}st ×${c.ratio.toFixed(2)} @${fmt(c.src)}${st.pending?' …':''}`, x0 + 4, y0 + 21);
+      g.restore(); }
+  }
+  g.fillStyle = css('--panel'); g.fillRect(0, 0, LW, TOTAL_H);
+  for (const L of LANES){ if (!L.label) continue;
+    g.fillStyle = L.group ? css('--text') : css('--dim'); g.font = (L.group ? '600 ' : '') + '11px -apple-system,system-ui,sans-serif';
+    g.fillText(L.label, 10, L.y + L.h/2); g.fillStyle = css('--line'); g.fillRect(0, L.y + L.h - 1, LW, 1); }
+  g.fillStyle = css('--line'); g.fillRect(LW-1, 0, 1, TOTAL_H);
+  const ph = tx(now()); if (ph >= LW && ph <= W){ g.fillStyle = css('--accent'); g.fillRect(ph, 0, 1.5, TOTAL_H); }
+}
+
+// ================================================================ inspector + tabs
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + b.dataset.tab));
+});
+
+function inspector(){
+  const el = $('#pane-insp'), c = S.cues.find(x => x.id === sel);
+  if (!c){ el.innerHTML = `<div class="empty">Select a clip to edit it, or switch to <b>Lyric Search</b> / <b>Song Pool</b> to drop new clips onto the timeline.<br><br>${S.cues.length} clips · ${S.cues_origin}</div>`; return; }
+  const s = songByTrack[c.track], st = clip.get(c.id) || {}, f = (S.has_original && typeof c.fit === 'number' && c.fit >= 0) ? c.fit : null;
+  const fcol = f === null ? css('--faint') : f >= .45 ? css('--ok') : f >= .2 ? css('--warn') : css('--bad');
+  const lyr = S.lyrics.filter(l => l.start < c.end - .03 && l.end > c.start + .03).map(l => l.words).join(' / ');
+  el.innerHTML = `
+    <h2>Clip · ${c.origin || 'user'}</h2>
+    <select id="iTrack">${S.songs.map(x => `<option value="${x.track}" ${x.track===c.track?'selected':''}>${x.track.slice(0,2)} ${x.title} — ${x.artist} (${x.rec_semis>=0?'+':''}${x.rec_semis}st)</option>`).join('')}</select>
+    <div class="row" style="margin-top:6px"><span class="k">stem</span>
+      <select id="iLayer" style="flex:1">${['vocals','inst','drums','bass','other'].map(l => `<option value="${l}" ${l===c.layer?'selected':''}>${l}</option>`).join('')}</select>
+      <button id="bAutoFit" title="Auto-set pitch & stretch to match Master Key & BPM">Auto-Fit</button>
+    </div>
+    ${S.has_original ? `<div class="row"><span class="k">fit</span><span style="font:12px var(--mono)">${f===null?'…':(f*100).toFixed(0)+'% spectral match'}${st.pending?' (rendering)':''}</span></div><div class="fit"><i style="width:${(f||0)*100}%;background:${fcol}"></i></div>` : ''}
+    <h2>Position in mashup</h2>
+    <div class="row"><span class="k">start</span><input type="number" step="0.01" id="iStart" value="${c.start.toFixed(3)}"><span class="empty">${fmt(c.start)}</span></div>
+    <div class="row"><span class="k">end</span><input type="number" step="0.01" id="iEnd" value="${c.end.toFixed(3)}"><span class="empty">${((c.end-c.start)/beatLen()).toFixed(2)} beats</span></div>
+    <h2>Source</h2>
+    <div class="row"><span class="k">src time</span><input type="number" step="0.01" id="iSrc" value="${c.src.toFixed(3)}"><span class="empty">${fmt(c.src)}</span></div>
+    <div class="row"><span class="k"></span><button data-slip="-beat">−beat</button><button data-slip="-0.05">−50ms</button><button data-slip="0.05">+50ms</button><button data-slip="beat">+beat</button></div>
+    <div class="row"><span class="k">pitch</span><button data-semi="-1">−</button><span style="font:13px var(--mono);min-width:54px;text-align:center">${c.semis>0?'+':''}${(+c.semis).toFixed(1)} st</span><button data-semi="1">+</button><button data-semi="-0.5">−¼</button><button data-semi="0.5">+¼</button></div>
+    <div class="row"><span class="k">stretch</span><input type="number" step="0.005" id="iRatio" value="${c.ratio.toFixed(4)}">${(s?s.ratios:[]).map(r => `<span class="chip ${Math.abs(r-c.ratio)<0.002?'on':''}" data-ratio="${r}">×${r.toFixed(3)}</span>`).join('')}</div>
+    <div class="row"><span class="k">gain</span><input type="range" min="-24" max="12" step="0.5" id="iGain" value="${c.gain_db||0}" style="width:140px"><span class="empty">${(c.gain_db||0).toFixed(1)} dB</span></div>
+    ${isVocalLayer(c.layer) ? `<div class="row"><span class="k">formant</span><label class="small"><input type="checkbox" id="iFormant" ${c.formant!==false?'checked':''}> preserve vocal timbre</label></div>` : ''}
+    <h2>Lyrics</h2>
+    <div class="words"><span class="lbl">source sings here</span><span id="srcWords">…</span></div>
+    ${lyr ? `<div class="words" style="margin-top:6px"><span class="lbl">reference lyrics</span>${lyr}</div>` : ''}
+    <div class="btns">
+      ${S.has_original ? `<button id="bRematch" title="R">Re-match</button><button id="bSuggest" title="S">Suggest songs</button>` : ''}
+      <button id="bAud">Audition source</button><button id="bMute">${c.muted?'Unmute':'Mute'}</button>
+      <button id="bDup">Duplicate</button><button id="bDel" class="danger">Delete</button>
+    </div>
+    <div id="sugg" style="margin-top:8px"></div>`;
+  const upd = (fn, rerender = true) => { snapshot(); fn(); edited(c); if (rerender) scheduleRender(c, 80, true); dirty = true; inspector(); restartSoon(); };
+  $('#iTrack').onchange = e => upd(() => { c.track = e.target.value; const s2 = songByTrack[c.track]; if (s2){ c.ratio = s2.rec_ratio; c.semis = s2.rec_semis; } });
+  $('#iLayer').onchange = e => upd(() => { c.layer = e.target.value; delete c.lane; assignLanes(); rebuildLanes(); });
+  $('#bAutoFit').onclick = () => upd(() => { if (s){ c.semis = s.rec_semis; c.ratio = s.rec_ratio; } });
+  $('#iStart').onchange = e => upd(() => { const v = +e.target.value; if (v < c.end - .02){ c.src = Math.max(0, c.src + (v - c.start) * c.ratio); c.start = v; } });
+  $('#iEnd').onchange = e => upd(() => { const v = +e.target.value; if (v > c.start + .02) c.end = v; });
+  $('#iSrc').onchange = e => upd(() => { c.src = Math.max(0, +e.target.value); });
+  $('#iRatio').onchange = e => upd(() => { c.ratio = Math.max(0.3, +e.target.value); });
+  $('#iGain').oninput = e => { c.gain_db = +e.target.value; e.target.nextElementSibling.textContent = c.gain_db.toFixed(1) + ' dB'; restartSoon(); };
+  $('#iGain').onchange = () => edited(c);
+  if ($('#iFormant')) $('#iFormant').onchange = e => upd(() => { c.formant = e.target.checked; });
+  el.querySelectorAll('[data-slip]').forEach(b => b.onclick = () => upd(() => {
+    const v = b.dataset.slip, sb = 60 / (s ? s.bpm : 120);
+    c.src = Math.max(0, c.src + (v === 'beat' ? sb : v === '-beat' ? -sb : +v)); }));
+  el.querySelectorAll('[data-semi]').forEach(b => b.onclick = () => upd(() => { c.semis = Math.max(-12, Math.min(12, +c.semis + +b.dataset.semi)); }));
+  el.querySelectorAll('[data-ratio]').forEach(b => b.onclick = () => upd(() => { c.ratio = +b.dataset.ratio; }));
+  if ($('#bRematch')) $('#bRematch').onclick = () => rematch(c, true);
+  if ($('#bSuggest')) $('#bSuggest').onclick = () => rematch(c, false);
+  $('#bAud').onclick = () => audition(c.track, c.layer, c.src, (c.end - c.start) * c.ratio);
+  $('#bMute').onclick = () => upd(() => { c.muted = !c.muted; }, false);
+  $('#bDup').onclick = () => duplicate(c);
+  $('#bDel').onclick = () => del(c);
+  showWords(c);
+}
+
+const WORDS = {};
+async function showWords(c){
+  if (!WORDS[c.track]) WORDS[c.track] = await (await fetch('/api/words?track=' + encodeURIComponent(c.track))).json();
+  const a = c.src, b = c.src + (c.end - c.start) * c.ratio;
+  const w = WORDS[c.track].filter(x => x.e > a + .05 && x.s < b - .05).map(x => x.t).join(' ');
+  const el = $('#srcWords'); if (el && sel === c.id) el.textContent = w || (isVocalLayer(c.layer) ? '(no words transcribed here)' : '(instrumental stem)');
+}
+
+async function rematch(c, sameSong){
+  toast(sameSong ? `re-matching ${songByTrack[c.track].title}…` : 'searching all songs (indexed)…');
+  const r = await (await fetch('/api/rematch', {method:'POST', body: JSON.stringify({layer:c.layer, start:c.start, end:c.end, track: sameSong ? c.track : null})})).json();
+  if (r.error) return toast(r.error);
+  const apply = m => { snapshot(); Object.assign(c, {track:m.track, src:m.src, semis:m.semis, ratio:m.ratio}); edited(c); scheduleRender(c, 0, true); inspector(); dirty = true; restartSoon(); };
+  if (sameSong){ apply(r.results[0]); toast(`matched: score ${r.results[0].score}`); return; }
+  const box = $('#sugg'); if (!box) return;
+  box.innerHTML = '<h2>Suggestions (click to apply)</h2>' + r.results.map((m,i) =>
+    `<div class="sugg" data-i="${i}"><span><i class="chip" style="background:${songColor(m.track,.5)};border:0">&nbsp;</i> ${songByTrack[m.track].title}</span><span class="s">${m.score.toFixed(2)} · ${m.semis>0?'+':''}${m.semis}st · @${fmt(m.src)}</span></div>`).join('');
+  box.querySelectorAll('.sugg').forEach(d => d.onclick = () => apply(r.results[+d.dataset.i]));
+  toast('suggestions ready');
+}
+
+// ================================================================ Lyric Search + Song Pool (2026 creation tools)
+function renderThemes(){
+  const box = $('#themeChips');
+  box.innerHTML = (S.themes || []).slice(0, 20).map(th => `<span class="chip" data-q="${th.phrase}">${th.phrase} (${th.n_songs})</span>`).join('');
+  box.querySelectorAll('.chip').forEach(ch => ch.onclick = () => { $('#lyrQ').value = ch.dataset.q; searchLyrics(ch.dataset.q); });
+}
+async function searchLyrics(q){
+  if (!q.trim()) return;
+  $('#lyrResults').innerHTML = '<div class="empty">searching…</div>';
+  const r = await (await fetch('/api/lyrics_search?q=' + encodeURIComponent(q))).json();
+  if (!r.hits.length){ $('#lyrResults').innerHTML = '<div class="empty">No lyric matches found (have you run transcribe.py?).</div>'; return; }
+  $('#lyrResults').innerHTML = r.hits.map((h, i) => `
+    <div class="hit" data-i="${i}">
+      <div class="meta"><span>${h.title}</span><span>@${fmt(h.start)} · ${h.rec_semis>=0?'+':''}${h.rec_semis}st ×${h.rec_ratio.toFixed(2)}</span></div>
+      <div class="ctx">…${h.context}…</div>
+      <div class="acts">
+        <button data-aud="${i}">▶ Audition</button>
+        <button data-drop="${i}" class="primary">+ Drop Vocal @ Playhead</button>
+      </div>
+    </div>`).join('');
+  $('#lyrResults').querySelectorAll('[data-aud]').forEach(b => b.onclick = () => {
+    const h = r.hits[+b.dataset.aud]; audition(h.track, 'vocals', Math.max(0, h.start - 0.15), Math.max(1.2, h.end - h.start + 0.6));
+  });
+  $('#lyrResults').querySelectorAll('[data-drop]').forEach(b => b.onclick = () => {
+    const h = r.hits[+b.dataset.drop];
+    const srcStart = Math.max(0, h.start - 0.06);
+    const srcDur = Math.max(0.6, (h.end - h.start) + 0.22);
+    const outDur = srcDur / h.rec_ratio;
+    // Phase-lock to nearest bar downbeat using the phrase's original pickup/pocket offset!
+    const cur = now(), barDur = 4 * beatLen();
+    const nearestBar = Math.round(cur / barDur) * barDur;
+    const tLock = Math.max(0, nearestBar + (h.phase_beats || 0) * beatLen() - 0.06 / h.rec_ratio);
+    dropClip({layer:'vocals', track:h.track, src:srcStart, dur:outDur, semis:h.rec_semis, ratio:h.rec_ratio, words:h.matched, startAt:tLock});
+  });
+}
+$('#lyrGo').onclick = () => searchLyrics($('#lyrQ').value);
+$('#lyrQ').onkeydown = e => { if (e.key === 'Enter') searchLyrics($('#lyrQ').value); };
+
+function renderPool(){
+  const q = ($('#poolFilter').value || '').toLowerCase();
+  const list = S.songs.filter(s => (s.title + ' ' + s.artist + ' ' + s.key + ' ' + s.camelot).toLowerCase().includes(q));
+  $('#poolList').innerHTML = list.map(s => `
+    <div class="songcard">
+      <div class="meta"><span><b>${s.track.slice(0,2)} ${s.title}</b></span><span>${s.bpm} BPM · ${s.key} (${s.camelot})</span></div>
+      <div class="meta"><span>${s.artist}</span><span>→ ${s.rec_semis>=0?'+':''}${s.rec_semis}st · ×${s.rec_ratio.toFixed(3)}${s.bed_score ? ` · bed ${s.bed_score}` : ''}</span></div>
+      <div class="acts">
+        <button data-drop-bed="${s.track}" class="primary">+ 4-Bar Bed</button>
+        <button data-drop-drums="${s.track}">+ Drums</button>
+        <button data-drop-voc="${s.track}">+ 2-Bar Vocal</button>
+        <button data-aud-bed="${s.track}">▶ Bed</button>
+      </div>
+    </div>`).join('');
+  $('#poolList').querySelectorAll('[data-drop-bed]').forEach(b => b.onclick = () => {
+    const s = songByTrack[b.dataset.dropBed];
+    dropClip({layer:'inst', track:s.track, src:30, dur:16*beatLen(), semis:s.rec_semis, ratio:s.rec_ratio});
+  });
+  $('#poolList').querySelectorAll('[data-drop-drums]').forEach(b => b.onclick = () => {
+    const s = songByTrack[b.dataset.dropDrums];
+    dropClip({layer:'drums', track:s.track, src:30, dur:16*beatLen(), semis:0, ratio:s.rec_ratio});
+  });
+  $('#poolList').querySelectorAll('[data-drop-voc]').forEach(b => b.onclick = () => {
+    const s = songByTrack[b.dataset.dropVoc];
+    dropClip({layer:'vocals', track:s.track, src:30, dur:8*beatLen(), semis:s.rec_semis, ratio:s.rec_ratio});
+  });
+  $('#poolList').querySelectorAll('[data-aud-bed]').forEach(b => b.onclick = () => audition(b.dataset.audBed, 'inst', 30, 5.0));
+}
+$('#poolFilter').oninput = renderPool;
+
+function dropClip({layer, track, src, dur, semis, ratio, words='', startAt=null}){
+  const t = startAt !== null ? startAt : snap(now());
+  snapshot();
+  const c = {id: nextId++, layer, track, start: t, end: t + dur, src, semis, ratio, gain_db: 0, auto_gain: 1.0, formant: true, muted: false, words, origin: 'user'};
+  S.cues.push(c);
+  assignLanes(); rebuildLanes();
+  sel = c.id;
+  document.querySelector('[data-tab="insp"]').click();
+  inspector(); scheduleRender(c, 0, true); dirty = true;
+  toast(`Dropped ${songByTrack[track]?.title || track} (${layer}) @ ${fmt(t)}`);
+}
+
+let audEl = null, audIv = null;
+function audition(track, layer, srcStart, dur){
+  if (audEl) audEl.pause();
+  if (audIv) clearInterval(audIv);
+  pausePlayback();
+  audEl = new Audio(`/audio/source?track=${encodeURIComponent(track)}&layer=${encodeURIComponent(layer)}`);
+  audEl.currentTime = Math.max(0, srcStart); audEl.play();
+  const stopAt = Math.max(0, srcStart) + Math.max(0.5, dur) + 0.2;
+  audIv = setInterval(() => { if (!audEl || audEl.currentTime >= stopAt || audEl.paused){ audEl && audEl.pause(); clearInterval(audIv); } }, 30);
+  toast(`auditioning ${songByTrack[track]?.title || track} (${layer}) @ ${fmt(srcStart)}`);
+}
+function duplicate(c){
+  snapshot(); const d = {...c, id: nextId++, start: c.end, end: c.end + (c.end - c.start), src: c.src + (c.end - c.start) * c.ratio, origin:'user'};
+  S.cues.push(d); assignLanes(); rebuildLanes(); sel = d.id; scheduleRender(d, 0, true); inspector(); dirty = true;
+}
+function del(c){ snapshot(); S.cues = S.cues.filter(x => x.id !== c.id); clip.delete(c.id); sel = null; rebuildLanes(); inspector(); dirty = true; restartSoon(); }
+
+// ================================================================ mouse (with pointercancel fix!)
+let drag = null;
+cv.addEventListener('pointerdown', e => {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, yy = e.clientY - r.top, L = laneAt(yy);
+  if (!L || x < LW) return;
+  const t = xt(x);
+  cv.setPointerCapture(e.pointerId);
+  if (L.key === 'ruler'){
+    if (e.shiftKey){ drag = {type:'loop', a: snap(t)}; loop = {on:true, a:snap(t), b:snap(t)}; $('#loop').classList.add('on'); }
+    else seek(t);
+    dirty = true; return;
+  }
+  if (L.group){
+    const hit = S.cues.filter(c => (isVocalLayer(c.layer)?'vocals':'inst') === L.group && (c.lane||0) === L.lane && tx(c.start) - 4 <= x && x <= tx(c.end) + 4)
+                      .sort((a,b) => (a.end-a.start) - (b.end-b.start))[0];
+    if (hit){
+      sel = hit.id; inspector();
+      const edge = 7, xl = tx(hit.start), xr = tx(hit.end);
+      const type = e.altKey ? 'slip' : (x - xl < edge && xr - xl > 3*edge) ? 'trimL' : (xr - x < edge && xr - xl > 3*edge) ? 'trimR' : 'move';
+      drag = {type, id: hit.id, x0: x, orig: {...hit}, moved: false};
+      snapshot();
+    } else { sel = null; inspector(); }
+    dirty = true; return;
+  }
+  seek(t); dirty = true;
+});
+cv.addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, yy = e.clientY - r.top;
+  metaHeld = e.metaKey;
+  if (!drag){
+    const L = laneAt(yy); let cur = 'default';
+    if (L && L.group && x > LW){
+      const hit = S.cues.find(c => (isVocalLayer(c.layer)?'vocals':'inst') === L.group && (c.lane||0) === L.lane && tx(c.start) - 4 <= x && x <= tx(c.end) + 4);
+      if (hit){ const xl = tx(hit.start), xr = tx(hit.end); cur = e.altKey ? 'ew-resize' : (x - xl < 7 || xr - x < 7) && xr - xl > 21 ? 'col-resize' : 'grab'; }
+    } else if (L && L.key === 'ruler') cur = 'pointer';
+    cv.style.cursor = cur; return;
+  }
+  if (drag.type === 'loop'){ const t = snap(xt(x)); loop.a = Math.min(drag.a, t); loop.b = Math.max(drag.a, t); dirty = true; return; }
+  const c = S.cues.find(c => c.id === drag.id); if (!c) return;
+  const o = drag.orig, dt = (x - drag.x0) / view.pps;
+  if (Math.abs(x - drag.x0) > 2) drag.moved = true;
+  if (drag.type === 'move'){
+    const ns = Math.max(0, snap(o.start + dt)); c.start = ns; c.end = ns + (o.end - o.start);
+    const L = laneAt(yy); if (L && L.group === (isVocalLayer(c.layer)?'vocals':'inst')) c.lane = L.lane;
+  } else if (drag.type === 'trimL'){
+    const ns = Math.min(snap(o.start + dt), o.end - 0.05); c.start = Math.max(0, ns); c.src = Math.max(0, o.src + (c.start - o.start) * o.ratio);
+  } else if (drag.type === 'trimR'){
+    c.end = Math.max(snap(o.end + dt), o.start + 0.05);
+  } else if (drag.type === 'slip'){
+    c.src = Math.max(0, o.src - dt * o.ratio);
+  }
+  dirty = true;
+  if (sel === c.id){ const el = $('#iSrc'); if (el) el.value = c.src.toFixed(3); }
+});
+function endDrag(cancelled){
+  if (drag && drag.id){
+    const c = S.cues.find(c => c.id === drag.id);
+    if (c && drag.moved && !cancelled){ edited(c); scheduleRender(c, 80, true); inspector(); restartSoon(); }
+    else undoStack.pop();
+  }
+  drag = null;
+}
+cv.addEventListener('pointerup', () => endDrag(false));
+cv.addEventListener('pointercancel', () => endDrag(true));
+cv.addEventListener('dblclick', e => {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, yy = e.clientY - r.top, L = laneAt(yy);
+  if (!L || !L.group || x < LW || !S.songs.length) return;
+  const t = snap(xt(x));
+  const near = S.cues.filter(c => (isVocalLayer(c.layer)?'vocals':'inst') === L.group).sort((a,b) => Math.abs(a.start-t) - Math.abs(b.start-t))[0];
+  const tr = near ? near.track : S.songs[0].track, s = songByTrack[tr];
+  snapshot();
+  const c = {id: nextId++, layer: L.group, lane: L.lane, track: tr, start: t, end: t + 2*beatLen(), src: 30, semis: s.rec_semis, ratio: s.rec_ratio, gain_db: 0, auto_gain: 1.0, formant: true, muted: false, origin: 'user'};
+  S.cues.push(c); sel = c.id; inspector(); scheduleRender(c, 0, true); if (S.has_original) rematch(c, false); dirty = true;
+});
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left;
+  if (e.ctrlKey || e.metaKey){
+    const t = xt(x); view.pps = Math.max(8, Math.min(1200, view.pps * Math.exp(-e.deltaY * 0.0025)));
+    view.t0 = Math.max(0, t - (x - LW) / view.pps);
+  } else {
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    view.t0 = Math.max(0, Math.min(S.duration - 2, view.t0 + d / view.pps));
+  }
+  dirty = true;
+}, {passive:false});
+function seek(t){ cursor = Math.max(0, Math.min(S.duration, t)); if (play.on) startPlayback(cursor); dirty = true; }
+
+// ================================================================ keyboard + header
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  metaHeld = e.metaKey;
+  const c = S.cues.find(x => x.id === sel);
+  const k = e.key.toLowerCase();
+  if (e.code === 'Space'){ e.preventDefault(); play.on ? pausePlayback() : startPlayback(cursor); }
+  else if (k === 'a' && !e.metaKey && S.has_original){ if (!holdA){ holdA = true; applyMonitor(); toast('hearing ORIGINAL (release A)'); } }
+  else if ((e.metaKey || e.ctrlKey) && k === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  else if ((e.metaKey || e.ctrlKey) && k === 's'){ e.preventDefault(); save(); }
+  else if (k === 'g'){ $('#snap').click(); }
+  else if (k === 'l'){ $('#loop').click(); }
+  else if (k === '?'){ $('#overlay').style.display = 'flex'; }
+  else if (k === 'escape'){ $('#overlay').style.display = 'none'; sel = null; inspector(); dirty = true; }
+  else if (c){
+    const sb = 60 / (songByTrack[c.track]?.bpm || 120);
+    const nudge = fn => { e.preventDefault(); snapshot(); fn(); edited(c); scheduleRender(c, 80, true); inspector(); dirty = true; restartSoon(); };
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+      const dir = e.key === 'ArrowLeft' ? -1 : 1;
+      if (e.altKey) nudge(() => { c.src = Math.max(0, c.src + dir * (e.shiftKey ? sb : 0.02)); });
+      else nudge(() => { const d = dir * beatLen() * (e.shiftKey ? 4 : 0.5); c.start = Math.max(0, c.start + d); c.end = Math.max(c.start + 0.05, c.end + d); });
+    }
+    else if (e.key === '[') nudge(() => { c.semis = +c.semis - 1; });
+    else if (e.key === ']') nudge(() => { c.semis = +c.semis + 1; });
+    else if (k === 'r' && S.has_original) rematch(c, true);
+    else if (k === 's' && !e.metaKey && S.has_original) rematch(c, false);
+    else if (k === 'm') nudge(() => { c.muted = !c.muted; });
+    else if (k === 'd') duplicate(c);
+    else if (e.key === 'Backspace' || e.key === 'Delete'){ e.preventDefault(); del(c); }
+  }
+});
+document.addEventListener('keyup', e => { metaHeld = e.metaKey; if (e.key.toLowerCase() === 'a' && holdA){ holdA = false; applyMonitor(); toast(''); } });
+$('#overlay').onclick = () => $('#overlay').style.display = 'none';
+
+async function updateMaster(){
+  const r = await (await fetch('/api/master', {method:'POST', body: JSON.stringify({bpm: +$('#mBpm').value, master_key: $('#mKey').value})})).json();
+  S.bpm = r.bpm; S.master_key = r.master_key; S.songs = r.songs;
+  for (const s of S.songs) songByTrack[s.track] = s;
+  renderPool(); inspector(); toast(`Master set to ${S.bpm} BPM · ${S.master_key}`);
+}
+$('#mBpm').onchange = updateMaster; $('#mKey').onchange = updateMaster;
+$('#play').onclick = () => play.on ? pausePlayback() : startPlayback(cursor);
+$('#monitor').querySelectorAll('button').forEach(b => b.onclick = () => { monitor = b.dataset.m; $('#monitor').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); applyMonitor(); });
+$('#focus').querySelectorAll('button').forEach(b => b.onclick = () => { focus = b.dataset.f; $('#focus').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); restartSoon(); });
+$('#volO').oninput = applyMonitor; $('#volR').oninput = applyMonitor;
+$('#snap').onclick = () => { snapOn = !snapOn; $('#snap').classList.toggle('on', snapOn); };
+$('#loop').onclick = () => { if (loop.b <= loop.a){ const t = now(); loop = {on:true, a: snap(t), b: snap(t + 8*beatLen())}; } else loop.on = !loop.on; $('#loop').classList.toggle('on', loop.on); dirty = true; };
+let follow = true; $('#follow').onclick = () => { follow = !follow; $('#follow').classList.toggle('on', follow); };
+$('#zin').onclick = () => { const t = now(); view.pps = Math.min(1200, view.pps * 1.5); view.t0 = Math.max(0, t - (W-LW)/view.pps/3); dirty = true; };
+$('#zout').onclick = () => { const t = now(); view.pps = Math.max(8, view.pps / 1.5); view.t0 = Math.max(0, t - (W-LW)/view.pps/3); dirty = true; };
+$('#help').onclick = () => $('#overlay').style.display = 'flex';
+async function save(){ const r = await (await fetch('/api/save', {method:'POST', body: JSON.stringify({cues: S.cues})})).json(); toast('saved → ' + r.path); }
+$('#save').onclick = save;
+$('#export').onclick = async () => {
+  toast('rendering mastered stereo mix + stems…');
+  const r = await (await fetch('/api/export', {method:'POST', body: JSON.stringify({cues: S.cues})})).json();
+  toast(r.error ? 'export failed: ' + r.error : 'exported → ' + r.paths.map(p => p.split('/').pop()).join(', '), 20000);
+};
+$('#reset').onclick = async () => {
+  if (!confirm('Discard saved edits and reload default cues?')) return;
+  await fetch('/api/reset', {method:'POST', body:'{}'}); location.reload();
+};
+let toastTimer = null;
+function toast(m, ms = 6000){ $('#status').textContent = m; clearTimeout(toastTimer); if (m) toastTimer = setTimeout(() => $('#status').textContent = '', ms); }
+
+function frame(){
+  if (play.on){
+    const t = now();
+    if (loop.on && loop.b > loop.a && t >= loop.b) startPlayback(loop.a);
+    else if (t >= S.duration) pausePlayback();
+    if (follow){ const x = tx(t); if (x > W - 80 || x < LW) view.t0 = Math.max(0, t - 2); }
+    $('#clock').textContent = fmt(t) + ' / ' + fmt(S.duration).slice(0,-3);
+    dirty = true;
+  }
+  if (dirty){ draw(); dirty = false; }
+  requestAnimationFrame(frame);
+}
+
+(async () => {
+  S = await (await fetch('/api/session')).json();
+  $('#projBadge').textContent = `${S.project} · ${S.has_original ? 'Study' : 'Create'}`;
+  $('#mBpm').value = S.bpm;
+  $('#mKey').innerHTML = S.available_keys.map(k => `<option value="${k}" ${k===S.master_key?'selected':''}>${k}</option>`).join('');
+  if (!S.has_original){ $('#monitor').style.display = 'none'; $('#volOWrap').style.display = 'none'; }
+  for (const s of S.songs) songByTrack[s.track] = s;
+  for (const c of S.cues) nextId = Math.max(nextId, (c.id || 0) + 1);
+  for (const c of S.cues) if (!c.id) c.id = nextId++;
+  assignLanes(); buildGrid(); rebuildLanes();
+  if (S.has_original){
+    $('#loading').textContent = 'decoding original mashup stems…';
+    await Promise.all([loadBuf('orig', '/audio/orig'), loadBuf('origVocals', '/audio/orig_vocals'), loadBuf('origInst', '/audio/orig_inst')]);
+  }
+  if (S.has_acestep){
+    $('#loading').textContent = 'decoding ACE-Step 1.5 GPU-glued masters…';
+    await Promise.all([
+      loadBuf('acestepSeams', '/audio/acestep_seams'),
+      loadBuf('acestepHybrid', '/audio/acestep_hybrid'),
+      loadBuf('acestepInst', '/audio/acestep_inst'),
+    ]);
+    aceMode = 'seams';
+    document.body.classList.add('has-ace');
+    $('#acestepBar').classList.add('on');
+    $('#aceMode').querySelectorAll('button').forEach(b => b.onclick = () => {
+      aceMode = b.dataset.am;
+      $('#aceMode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      applyMonitor();
+      if (play.on) startPlayback(now());
+      toast(aceMode === 'seams' ? '⚡ Hearing ACE-Step 1.5 GPU Seams Master' : aceMode === 'hybrid' ? '⚡ Hearing ACE-Step 1.5 GPU Hybrid Master' : '🎛️ Hearing Raw Un-glued Clips (A/B)');
+    });
+    const pills = $('#seamPills');
+    if (S.acestep_seams && S.acestep_seams.seams){
+      pills.innerHTML = S.acestep_seams.seams.map(sm => {
+        const a = sm.from_section.split('—')[0].trim().replace('Half-Time ','').replace('Final ','Fin ');
+        const b = sm.to_section.split('—')[0].trim().replace('Half-Time ','').replace('Final ','Fin ');
+        const m = Math.floor(sm.seam_start / 60), s = String(Math.floor(sm.seam_start % 60)).padStart(2,'0');
+        return `<button class="seam-pill" data-s="${sm.seam_start}" data-e="${sm.seam_end}" title="${sm.from_section} → ${sm.to_section} (${sm.seam_start.toFixed(1)}s–${sm.seam_end.toFixed(1)}s)">⚡ ${m}:${s} ${a}→${b}</button>`;
+      }).join('');
+      pills.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const s0 = +b.dataset.s, s1 = +b.dataset.e;
+        const pre = Math.max(0, s0 - 3.0);
+        view.pps = Math.max(45, (W - LW) / 20);
+        view.t0 = Math.max(0, pre - 2.0);
+        cursor = pre;
+        startPlayback(pre);
+        toast(`⚡ Auditioning ACE-Step GPU Bridge (${fmt(s0)} → ${fmt(s1)}) — flip Raw Clips to A/B!`);
+        dirty = true;
+      });
+    }
+  }
+  $('#loading').remove();
+  addEventListener('resize', resize);
+  view.pps = Math.max(20, (W - LW) / 36);
+  inspector(); renderThemes(); renderPool(); applyMonitor();
+  for (const c of [...S.cues].sort((a,b) => a.start - b.start)) scheduleRender(c, 0, false);
+  $('#clock').textContent = '0:00.00 / ' + fmt(S.duration).slice(0,-3);
+  toast(`${S.cues.length} clips loaded (${S.cues_origin}) · ${S.songs.length} songs ready`);
+  frame();
+})();
+</script>
+</body>
+</html>
